@@ -1,0 +1,239 @@
+<section class="module" id="module-1" style="background: var(--color-bg)">
+  <div class="module-content">
+    <header class="module-header animate-in">
+      <span class="module-number">01</span>
+      <h1 class="module-title">Two Ways to Build with Claude</h1>
+      <p class="module-subtitle">Anthropic gives you two distinct tools — knowing when to use each one changes everything.</p>
+    </header>
+
+    <div class="module-body">
+
+      <!-- Screen 1: Opening hook -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">You've already used Claude. Now you want to build with it.</h2>
+        <p>Imagine you want Claude to automatically research a topic, write a Python script, run it in a safe environment, and email you the results — all without you being at the keyboard. How do you make that happen?</p>
+        <p>Anthropic gives you two different approaches. They're not interchangeable — they're designed for completely different situations.</p>
+
+        <div class="pattern-cards stagger-children" style="margin-top: var(--space-8)">
+          <div class="pattern-card animate-in">
+            <div class="pattern-icon">✉️</div>
+            <h3 class="pattern-name">Messages <span data-tooltip="An Application Programming Interface — a standardized way for two pieces of software to talk to each other. Like a waiter who takes your order to the kitchen and brings back the food." style="cursor:pointer; border-bottom: 1px dashed var(--color-accent)">API</span></h3>
+            <p class="pattern-desc">You write the loop. You call Claude, handle the response, decide what to do next — it's all under your control. Like driving a car with a manual gearbox.</p>
+          </div>
+          <div class="pattern-card animate-in">
+            <div class="pattern-icon">🤖</div>
+            <h3 class="pattern-name">Claude Managed Agents</h3>
+            <p class="pattern-desc">Anthropic runs the loop. You define the agent and give it a task — the platform handles execution, tools, retries, and state. Like hiring a driver who knows the roads.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Screen 2: Side-by-side comparison -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Side by Side</h2>
+        <p>The same goal — "have Claude do something useful" — looks very different depending on which path you take.</p>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); margin-top: var(--space-6)">
+          <div style="background: var(--color-surface); border-radius: var(--radius-md); padding: var(--space-6); border: 2px solid var(--color-border); box-shadow: var(--shadow-md)">
+            <div style="font-size: var(--text-xs); font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-text-muted); margin-bottom: var(--space-3)">Messages API</div>
+            <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--space-3)">
+              <li style="display: flex; gap: var(--space-2); align-items: flex-start"><span style="color: var(--color-accent); flex-shrink: 0">✓</span> You build your own <span data-tooltip="An agent loop is the cycle where you send a message to Claude, read its response, act on it, then send another message. Repeat until the task is done." style="cursor:pointer; border-bottom: 1px dashed var(--color-text-muted); margin: 0 3px">agent loop</span></li>
+              <li style="display: flex; gap: var(--space-2); align-items: flex-start"><span style="color: var(--color-accent); flex-shrink: 0">✓</span> Fine-grained control over every step</li>
+              <li style="display: flex; gap: var(--space-2); align-items: flex-start"><span style="color: var(--color-accent); flex-shrink: 0">✓</span> Best for short, focused tasks</li>
+              <li style="display: flex; gap: var(--space-2); align-items: flex-start"><span style="color: var(--color-text-muted); flex-shrink: 0">→</span> You manage the <span data-tooltip="Infrastructure means the servers, containers, databases, and networking that your code runs on. Think of it as the plumbing and electrical work behind the walls of a house." style="cursor:pointer; border-bottom: 1px dashed var(--color-text-muted); margin: 0 3px">infrastructure</span></li>
+              <li style="display: flex; gap: var(--space-2); align-items: flex-start"><span style="color: var(--color-text-muted); flex-shrink: 0">→</span> You handle tool execution yourself</li>
+            </ul>
+          </div>
+          <div style="background: var(--color-accent-light); border-radius: var(--radius-md); padding: var(--space-6); border: 2px solid var(--color-accent); box-shadow: var(--shadow-md)">
+            <div style="font-size: var(--text-xs); font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-accent); margin-bottom: var(--space-3)">Claude Managed Agents</div>
+            <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--space-3)">
+              <li style="display: flex; gap: var(--space-2); align-items: flex-start"><span style="color: var(--color-accent); flex-shrink: 0">✓</span> Anthropic runs the agent loop for you</li>
+              <li style="display: flex; gap: var(--space-2); align-items: flex-start"><span style="color: var(--color-accent); flex-shrink: 0">✓</span> Built-in tools: bash, files, web search</li>
+              <li style="display: flex; gap: var(--space-2); align-items: flex-start"><span style="color: var(--color-accent); flex-shrink: 0">✓</span> Designed for long-running, multi-step tasks</li>
+              <li style="display: flex; gap: var(--space-2); align-items: flex-start"><span style="color: var(--color-accent); flex-shrink: 0">✓</span> Secure cloud containers included</li>
+              <li style="display: flex; gap: var(--space-2); align-items: flex-start"><span style="color: var(--color-accent); flex-shrink: 0">✓</span> Minimal infrastructure setup needed</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout callout-info animate-in" style="margin-top: var(--space-8)">
+          <strong>The key insight:</strong> Managed Agents is not "Messages API with extras." It's a fundamentally different product — you hand off execution to Anthropic's infrastructure instead of running it yourself.
+        </div>
+      </section>
+
+      <!-- Screen 3: When to use which -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Choose Your Tool</h2>
+        <p>Think about the task you're trying to automate. Ask yourself these questions:</p>
+
+        <div style="display: flex; flex-direction: column; gap: var(--space-4); margin-top: var(--space-6)">
+          <div style="background: var(--color-surface-warm); border-left: 4px solid var(--color-actor-1); border-radius: 0 var(--radius-md) var(--radius-md) 0; padding: var(--space-5)">
+            <div style="font-weight: 600; margin-bottom: var(--space-2)">Use <span style="color: var(--color-actor-1)">Messages API</span> when...</div>
+            <ul style="margin: 0; padding-left: var(--space-5); display: flex; flex-direction: column; gap: var(--space-1)">
+              <li>You need custom logic between Claude calls</li>
+              <li>The task finishes in seconds, not minutes</li>
+              <li>You already have your own server or infrastructure</li>
+              <li>You want to control exactly which tools run and when</li>
+            </ul>
+          </div>
+          <div style="background: var(--color-accent-light); border-left: 4px solid var(--color-accent); border-radius: 0 var(--radius-md) var(--radius-md) 0; padding: var(--space-5)">
+            <div style="font-weight: 600; margin-bottom: var(--space-2)">Use <span style="color: var(--color-accent)">Managed Agents</span> when...</div>
+            <ul style="margin: 0; padding-left: var(--space-5); display: flex; flex-direction: column; gap: var(--space-1)">
+              <li>The task runs for minutes or hours</li>
+              <li>Claude needs to run code, browse the web, or edit files</li>
+              <li>You don't want to build and maintain a sandbox environment</li>
+              <li>You want to send a task and check back on the result later</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Screen 4: Group chat animation -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">How They Think About Themselves</h2>
+        <p>Imagine the two approaches could describe themselves. Here's how they'd explain the difference:</p>
+
+        <div class="chat-window" id="chat-module1">
+          <div class="chat-messages">
+            <div class="chat-message" data-msg="0" data-sender="you" style="display:none">
+              <div class="chat-avatar" style="background: var(--color-actor-4)">You</div>
+              <div class="chat-bubble">
+                <span class="chat-sender" style="color: var(--color-actor-4)">You</span>
+                <p>I want Claude to research 10 competitors, write a report, and email it to me every Monday. Which of you should I use?</p>
+              </div>
+            </div>
+            <div class="chat-message" data-msg="1" data-sender="messages-api" style="display:none">
+              <div class="chat-avatar" style="background: var(--color-actor-1)">API</div>
+              <div class="chat-bubble">
+                <span class="chat-sender" style="color: var(--color-actor-1)">Messages API</span>
+                <p>I can do it — but you will need to write the loop yourself. Call me for each competitor, collect results, format the report, then call your email service. You build and host all of that.</p>
+              </div>
+            </div>
+            <div class="chat-message" data-msg="2" data-sender="managed-agents" style="display:none">
+              <div class="chat-avatar" style="background: var(--color-accent)">MGA</div>
+              <div class="chat-bubble">
+                <span class="chat-sender" style="color: var(--color-accent)">Managed Agents</span>
+                <p>That task is exactly what I am built for. Create me once, schedule a session every Monday, and I handle the research, writing, and sending — in a secure cloud container, no infrastructure needed from you.</p>
+              </div>
+            </div>
+            <div class="chat-message" data-msg="3" data-sender="you" style="display:none">
+              <div class="chat-avatar" style="background: var(--color-actor-4)">You</div>
+              <div class="chat-bubble">
+                <span class="chat-sender" style="color: var(--color-actor-4)">You</span>
+                <p>What if I just want to ask Claude a single question and display the answer on my website?</p>
+              </div>
+            </div>
+            <div class="chat-message" data-msg="4" data-sender="messages-api" style="display:none">
+              <div class="chat-avatar" style="background: var(--color-actor-1)">API</div>
+              <div class="chat-bubble">
+                <span class="chat-sender" style="color: var(--color-actor-1)">Messages API</span>
+                <p>That is my sweet spot. One request, one response, done. Lightweight and fast.</p>
+              </div>
+            </div>
+            <div class="chat-message" data-msg="5" data-sender="managed-agents" style="display:none">
+              <div class="chat-avatar" style="background: var(--color-accent)">MGA</div>
+              <div class="chat-bubble">
+                <span class="chat-sender" style="color: var(--color-accent)">Managed Agents</span>
+                <p>For a single question? Use the Messages API. I am designed for complex, long-running work — I would be overkill for a single lookup.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="chat-typing" style="display:none">
+            <div class="chat-avatar" style="background: var(--color-text-muted)">…</div>
+            <div class="chat-typing-dots">
+              <span class="typing-dot"></span>
+              <span class="typing-dot"></span>
+              <span class="typing-dot"></span>
+            </div>
+          </div>
+
+          <div class="chat-controls">
+            <button class="btn chat-next-btn">Next Message</button>
+            <button class="btn chat-all-btn">Play All</button>
+            <button class="btn chat-reset-btn">Replay</button>
+            <span class="chat-progress"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Screen 5: Quiz -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Check Your Understanding</h2>
+
+        <div class="quiz-container" id="quiz-module1">
+
+          <div class="quiz-question-block"
+               data-correct="option-b"
+               data-explanation-right="Exactly! Long-running tasks that need cloud infrastructure and tool execution are precisely what Managed Agents is designed for."
+               data-explanation-wrong="Not quite — think about which product is designed for tasks that need to run for minutes or hours, with built-in tool execution.">
+            <h3 class="quiz-question">You want to build a bot that monitors a GitHub repository every hour, summarizes new issues, and posts updates to Slack. Which approach fits best?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="option-a" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Messages API — it gives you more control over the logic</span>
+              </button>
+              <button class="quiz-option" data-value="option-b" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Claude Managed Agents — it handles long-running tasks with built-in tools and no infrastructure setup</span>
+              </button>
+              <button class="quiz-option" data-value="option-c" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Both are equally good for this use case</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-question-block"
+               data-correct="option-a"
+               data-explanation-right="Correct! A single-turn Q&amp;A with instant display is the classic Messages API use case — lightweight, fast, no need for containers or long-running execution."
+               data-explanation-wrong="Think about complexity. This task is one request, one response. Which product is optimized for that?">
+            <h3 class="quiz-question">A user types a question on your website and you want Claude to answer it instantly in the browser. Which approach is the right fit?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="option-a" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Messages API — single request, single response, fast and lightweight</span>
+              </button>
+              <button class="quiz-option" data-value="option-b" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Claude Managed Agents — it handles all interactions with Claude</span>
+              </button>
+              <button class="quiz-option" data-value="option-c" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Neither — you need a different product entirely</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-question-block"
+               data-correct="option-c"
+               data-explanation-right="Exactly! You don&apos;t have to choose just one. Many applications use the Messages API for interactive chat while using Managed Agents for background autonomous work."
+               data-explanation-wrong="Think broader — these are not exclusive choices. Could both be useful in the same app?">
+            <h3 class="quiz-question">You're building an app with both a live chat interface AND a nightly background task that analyzes data. What's the best strategy?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="option-a" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Use Messages API for everything — keep it consistent</span>
+              </button>
+              <button class="quiz-option" data-value="option-b" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Use Managed Agents for everything — it's more powerful</span>
+              </button>
+              <button class="quiz-option" data-value="option-c" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Use Messages API for the chat, Managed Agents for the nightly background task</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <button class="quiz-check-btn" onclick="checkQuiz('quiz-module1')">Check Answers</button>
+          <button class="quiz-reset-btn" onclick="resetQuiz('quiz-module1')">Try Again</button>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</section>

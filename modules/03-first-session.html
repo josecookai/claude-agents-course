@@ -1,0 +1,279 @@
+<section class="module" id="module-3" style="background: var(--color-bg)">
+  <div class="module-content">
+    <header class="module-header animate-in">
+      <span class="module-number">03</span>
+      <h1 class="module-title">Your First Session</h1>
+      <p class="module-subtitle">Trace what happens from the moment you type "run" to the moment your agent says "done."</p>
+    </header>
+
+    <div class="module-body">
+
+      <!-- Screen 1: The opening scenario -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Imagine You Just Sent a Task</h2>
+        <p>You want Claude to write a Python script that generates the first 20 Fibonacci numbers and saves them to a file. You send that instruction to a Managed Agent session.</p>
+        <p>Here's what happens next — in your code, in Anthropic's infrastructure, and in the cloud container — all in the next few seconds.</p>
+
+        <div style="background: var(--color-bg-code); border-radius: var(--radius-lg); padding: var(--space-6); margin-top: var(--space-6); font-family: var(--font-mono); font-size: var(--text-sm)">
+          <div style="color: #6C7086; margin-bottom: var(--space-3)">// The task you send:</div>
+          <div style="color: #A6E3A1">"Create a Python script that generates the first 20 Fibonacci</div>
+          <div style="color: #A6E3A1"> numbers and saves them to fibonacci.txt"</div>
+          <div style="margin-top: var(--space-4); color: #6C7086">// What Claude does next (you see this in real-time):</div>
+          <div style="margin-top: var(--space-2); color: #CDD6F4">I'll create a Python script that generates Fibonacci numbers.</div>
+          <div style="color: #FAB387">[Using tool: write]</div>
+          <div style="color: #FAB387">[Using tool: bash]</div>
+          <div style="color: #FAB387">[Using tool: bash]</div>
+          <div style="color: #A6E3A1">fibonacci.txt contains the first 20 Fibonacci numbers.</div>
+          <div style="color: #CBA6F7">Agent finished.</div>
+        </div>
+      </section>
+
+      <!-- Screen 2: Flow animation -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">The Five-Step Setup</h2>
+        <p>Before any of that can happen, three things must exist: an Agent, an Environment, and a Session. Watch the setup flow:</p>
+
+        <div class="flow-animation" data-steps='[
+          {"highlight":"flow-actor-1","label":"Step 1: You call the API to create an Agent — define the model, system prompt, and tools. Get back an agent ID."},
+          {"highlight":"flow-actor-2","label":"Step 2: You create an Environment — a cloud container with the packages and network access your agent needs.","packet":true,"from":"actor-1","to":"actor-2"},
+          {"highlight":"flow-actor-3","label":"Step 3: You start a Session that links your agent to your environment. The container boots up.","packet":true,"from":"actor-2","to":"actor-3"},
+          {"highlight":"flow-actor-4","label":"Step 4: You open an SSE stream and send a user message event. Claude receives your task.","packet":true,"from":"actor-3","to":"actor-4"},
+          {"highlight":"flow-actor-4","label":"Step 5: Events flow back in real-time — text, tool calls, status updates — until the agent goes idle."}
+        ]'>
+          <div class="flow-actors">
+            <div class="flow-actor" id="flow-actor-1">
+              <div class="flow-actor-icon">💻</div>
+              <span>Your App</span>
+            </div>
+            <div class="flow-actor" id="flow-actor-2">
+              <div class="flow-actor-icon">🧠</div>
+              <span>Agent + Env</span>
+            </div>
+            <div class="flow-actor" id="flow-actor-3">
+              <div class="flow-actor-icon">📦</div>
+              <span>Session</span>
+            </div>
+            <div class="flow-actor" id="flow-actor-4">
+              <div class="flow-actor-icon">🤖</div>
+              <span>Claude</span>
+            </div>
+          </div>
+
+          <div class="flow-packet" id="flow-packet"></div>
+          <div class="flow-step-label" id="flow-label">Click "Next Step" to trace the flow</div>
+
+          <div class="flow-controls">
+            <button class="btn flow-next-btn">Next Step</button>
+            <button class="btn flow-reset-btn">Restart</button>
+            <span class="flow-progress"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Screen 3: Code translation — Python example -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">What That Looks Like in Code</h2>
+        <p>Here is the actual Python <span data-tooltip="An SDK (Software Development Kit) is a library of pre-written code that makes it easier to use an API. Instead of writing raw HTTP requests, you use the SDK's friendly functions." style="cursor:pointer; border-bottom: 1px dashed var(--color-accent)">SDK</span> code to start a session and stream results. Every line does something specific:</p>
+
+        <div class="translation-block animate-in">
+          <div class="translation-code">
+            <span class="translation-label">CODE</span>
+            <pre><code>
+<span class="code-line"><span class="code-keyword">with</span> client.beta.sessions.events.<span class="code-function">stream</span>(session.<span class="code-property">id</span>) <span class="code-keyword">as</span> stream:</span>
+<span class="code-line">    client.beta.sessions.events.<span class="code-function">send</span>(</span>
+<span class="code-line">        session.<span class="code-property">id</span>,</span>
+<span class="code-line">        <span class="code-property">events</span>=[{</span>
+<span class="code-line">            <span class="code-string">"type"</span>: <span class="code-string">"user.message"</span>,</span>
+<span class="code-line">            <span class="code-string">"content"</span>: [{<span class="code-string">"type"</span>: <span class="code-string">"text"</span>, <span class="code-string">"text"</span>: <span class="code-string">"Write a fibonacci script"</span>}],</span>
+<span class="code-line">        }],</span>
+<span class="code-line">    )</span>
+<span class="code-line">    <span class="code-keyword">for</span> event <span class="code-keyword">in</span> stream:</span>
+<span class="code-line">        <span class="code-keyword">match</span> event.<span class="code-property">type</span>:</span>
+<span class="code-line">            <span class="code-keyword">case</span> <span class="code-string">"agent.message"</span>:</span>
+<span class="code-line">                <span class="code-function">print</span>(event.<span class="code-property">content</span>)</span>
+<span class="code-line">            <span class="code-keyword">case</span> <span class="code-string">"session.status_idle"</span>:</span>
+<span class="code-line">                <span class="code-keyword">break</span></span>
+            </code></pre>
+          </div>
+          <div class="translation-english">
+            <span class="translation-label">PLAIN ENGLISH</span>
+            <div class="translation-lines">
+              <p class="tl">Open a live stream connection to this session and keep it open while we work...</p>
+              <p class="tl">Now send a message to the agent...</p>
+              <p class="tl">...to this specific session by ID.</p>
+              <p class="tl">The message is wrapped in an events list...</p>
+              <p class="tl">The type "user.message" tells the platform this is from us, not the agent.</p>
+              <p class="tl">The actual text of our instruction goes here.</p>
+              <p class="tl">(Close the message structure)</p>
+              <p class="tl">(Close the send call)</p>
+              <p class="tl">Now loop over every event that arrives from the stream...</p>
+              <p class="tl">Check what kind of event just arrived...</p>
+              <p class="tl">If Claude is speaking (writing text)...</p>
+              <p class="tl">...print it to the console.</p>
+              <p class="tl">If the agent says it is done...</p>
+              <p class="tl">...stop listening and exit the loop.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Screen 4: Group chat — agent reasoning through tools -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Inside the Agent's Mind</h2>
+        <p>While you see a stream of events, here's what's actually happening inside the session — Claude reasoning, calling tools, and checking its own work:</p>
+
+        <div class="chat-window" id="chat-module3">
+          <div class="chat-messages">
+            <div class="chat-message" data-msg="0" data-sender="claude" style="display:none">
+              <div class="chat-avatar" style="background: var(--color-accent)">C</div>
+              <div class="chat-bubble">
+                <span class="chat-sender" style="color: var(--color-accent)">Claude</span>
+                <p>I need to write a Python script. Let me use the write tool to create fibonacci.py first.</p>
+              </div>
+            </div>
+            <div class="chat-message" data-msg="1" data-sender="write-tool" style="display:none">
+              <div class="chat-avatar" style="background: var(--color-actor-3)">W</div>
+              <div class="chat-bubble">
+                <span class="chat-sender" style="color: var(--color-actor-3)">Write Tool</span>
+                <p>Done. fibonacci.py created with 8 lines of code at /workspace/fibonacci.py</p>
+              </div>
+            </div>
+            <div class="chat-message" data-msg="2" data-sender="claude" style="display:none">
+              <div class="chat-avatar" style="background: var(--color-accent)">C</div>
+              <div class="chat-bubble">
+                <span class="chat-sender" style="color: var(--color-accent)">Claude</span>
+                <p>Good. Now let me run it with bash to make sure it actually works and creates the output file.</p>
+              </div>
+            </div>
+            <div class="chat-message" data-msg="3" data-sender="bash-tool" style="display:none">
+              <div class="chat-avatar" style="background: var(--color-actor-5)">B</div>
+              <div class="chat-bubble">
+                <span class="chat-sender" style="color: var(--color-actor-5)">Bash Tool</span>
+                <p>Script ran successfully. Exit code 0. fibonacci.txt was created.</p>
+              </div>
+            </div>
+            <div class="chat-message" data-msg="4" data-sender="claude" style="display:none">
+              <div class="chat-avatar" style="background: var(--color-accent)">C</div>
+              <div class="chat-bubble">
+                <span class="chat-sender" style="color: var(--color-accent)">Claude</span>
+                <p>Let me verify the output is correct by reading the file contents.</p>
+              </div>
+            </div>
+            <div class="chat-message" data-msg="5" data-sender="bash-tool" style="display:none">
+              <div class="chat-avatar" style="background: var(--color-actor-5)">B</div>
+              <div class="chat-bubble">
+                <span class="chat-sender" style="color: var(--color-actor-5)">Bash Tool</span>
+                <p>0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181. Twenty numbers confirmed.</p>
+              </div>
+            </div>
+            <div class="chat-message" data-msg="6" data-sender="claude" style="display:none">
+              <div class="chat-avatar" style="background: var(--color-accent)">C</div>
+              <div class="chat-bubble">
+                <span class="chat-sender" style="color: var(--color-accent)">Claude</span>
+                <p>Task complete. fibonacci.txt contains the first 20 Fibonacci numbers (0 through 4181). Emitting session.status_idle.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="chat-typing" style="display:none">
+            <div class="chat-avatar" style="background: var(--color-text-muted)">…</div>
+            <div class="chat-typing-dots">
+              <span class="typing-dot"></span>
+              <span class="typing-dot"></span>
+              <span class="typing-dot"></span>
+            </div>
+          </div>
+
+          <div class="chat-controls">
+            <button class="btn chat-next-btn">Next Message</button>
+            <button class="btn chat-all-btn">Play All</button>
+            <button class="btn chat-reset-btn">Replay</button>
+            <span class="chat-progress"></span>
+          </div>
+        </div>
+
+        <div class="callout callout-success animate-in" style="margin-top: var(--space-6)">
+          <strong>Vibe coder insight:</strong> Claude doesn't just write the code — it runs it and checks the output. This self-verification loop is what makes Managed Agents reliable for production work, not just demos.
+        </div>
+      </section>
+
+      <!-- Screen 5: Quiz -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Trace It Yourself</h2>
+
+        <div class="quiz-container" id="quiz-module3">
+
+          <div class="quiz-question-block"
+               data-correct="option-b"
+               data-explanation-right="Right! You open the stream first, then send the message. This ensures no events are missed — the stream is ready to catch everything from the moment the agent starts processing."
+               data-explanation-wrong="Look again at the code pattern. The stream is opened with a context manager first, and the message is sent inside that block. Order matters here.">
+            <h3 class="quiz-question">In the Python streaming example, why do you open the stream BEFORE sending the user message?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="option-a" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>It doesn't matter — you could send the message first</span>
+              </button>
+              <button class="quiz-option" data-value="option-b" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>So the stream is ready to receive events from the very first moment the agent starts processing — no events get missed</span>
+              </button>
+              <button class="quiz-option" data-value="option-c" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>The API requires it — the message send call will error if the stream isn't open</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-question-block"
+               data-correct="option-c"
+               data-explanation-right="Exactly! session.status_idle is the signal that the agent has nothing more to do. It's how you know the task is complete and you can stop listening."
+               data-explanation-wrong="Think about what signals completion. The agent doesn't send a special 'done' message — it changes state.">
+            <h3 class="quiz-question">Your agent is running and you're looping over the event stream. How do you know the task is finished?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="option-a" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>The stream closes automatically when the task is done</span>
+              </button>
+              <button class="quiz-option" data-value="option-b" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Claude sends a message saying "Task complete"</span>
+              </button>
+              <button class="quiz-option" data-value="option-c" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>You receive a session.status_idle event — that's your signal to break out of the loop</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-question-block"
+               data-correct="option-a"
+               data-explanation-right="Correct! Claude verified its own work by running the script and reading the output. This self-verification is a key feature of the agent loop — it doesn't just generate code, it executes and checks it."
+               data-explanation-wrong="Look at the chat animation again. After writing the file, Claude ran it AND read the output. Why did it take those extra steps?">
+            <h3 class="quiz-question">In the group chat, Claude used Bash three times instead of just writing the file once. Why?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="option-a" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>To write the file, run it to verify it works, and read the output to confirm correctness — a self-verification loop</span>
+              </button>
+              <button class="quiz-option" data-value="option-b" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Because the write tool only creates empty files — Bash is needed to actually write content</span>
+              </button>
+              <button class="quiz-option" data-value="option-c" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>It was inefficient — it should have done this in one step</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <button class="quiz-check-btn" onclick="checkQuiz('quiz-module3')">Check Answers</button>
+          <button class="quiz-reset-btn" onclick="resetQuiz('quiz-module3')">Try Again</button>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</section>

@@ -1,0 +1,253 @@
+<section class="module" id="module-4" style="background: var(--color-bg-warm)">
+  <div class="module-content">
+    <header class="module-header animate-in">
+      <span class="module-number">04</span>
+      <h1 class="module-title">The Agent Toolbox</h1>
+      <p class="module-subtitle">Claude doesn't just generate text — it can take real actions. Here's everything in the toolkit.</p>
+    </header>
+
+    <div class="module-body">
+
+      <!-- Screen 1: The toolbox metaphor -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">A Contractor, Not Just an Advisor</h2>
+        <p>A consultant can tell you what to do. A contractor actually does it. Claude Managed Agents is the contractor — it has real tools it can pick up and use inside the cloud container.</p>
+        <p>When you enable the built-in <span data-tooltip="A toolset is a collection of related tools bundled together. In Managed Agents, the agent_toolset_20260401 gives Claude all eight built-in tools at once — or you can enable only the ones you need." style="cursor:pointer; border-bottom: 1px dashed var(--color-accent)">toolset</span>, Claude gets access to eight capabilities by default:</p>
+
+        <div class="pattern-cards stagger-children" style="grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); margin-top: var(--space-6)">
+          <div class="pattern-card animate-in" style="text-align: center">
+            <div class="pattern-icon">⚡</div>
+            <h3 class="pattern-name" style="font-size: var(--text-base)">Bash</h3>
+            <p class="pattern-desc" style="font-size: var(--text-xs)">Run any shell command in the container</p>
+          </div>
+          <div class="pattern-card animate-in" style="text-align: center">
+            <div class="pattern-icon">📖</div>
+            <h3 class="pattern-name" style="font-size: var(--text-base)">Read</h3>
+            <p class="pattern-desc" style="font-size: var(--text-xs)">Read files from the container filesystem</p>
+          </div>
+          <div class="pattern-card animate-in" style="text-align: center">
+            <div class="pattern-icon">✏️</div>
+            <h3 class="pattern-name" style="font-size: var(--text-base)">Write</h3>
+            <p class="pattern-desc" style="font-size: var(--text-xs)">Create or overwrite files in the container</p>
+          </div>
+          <div class="pattern-card animate-in" style="text-align: center">
+            <div class="pattern-icon">🔧</div>
+            <h3 class="pattern-name" style="font-size: var(--text-base)">Edit</h3>
+            <p class="pattern-desc" style="font-size: var(--text-xs)">Make precise string replacements in files</p>
+          </div>
+          <div class="pattern-card animate-in" style="text-align: center">
+            <div class="pattern-icon">🔍</div>
+            <h3 class="pattern-name" style="font-size: var(--text-base)">Glob</h3>
+            <p class="pattern-desc" style="font-size: var(--text-xs)">Find files matching a pattern like *.py</p>
+          </div>
+          <div class="pattern-card animate-in" style="text-align: center">
+            <div class="pattern-icon">🔎</div>
+            <h3 class="pattern-name" style="font-size: var(--text-base)">Grep</h3>
+            <p class="pattern-desc" style="font-size: var(--text-xs)">Search file contents with regex patterns</p>
+          </div>
+          <div class="pattern-card animate-in" style="text-align: center">
+            <div class="pattern-icon">🌐</div>
+            <h3 class="pattern-name" style="font-size: var(--text-base)">Web Fetch</h3>
+            <p class="pattern-desc" style="font-size: var(--text-xs)">Download content from any URL</p>
+          </div>
+          <div class="pattern-card animate-in" style="text-align: center">
+            <div class="pattern-icon">🔭</div>
+            <h3 class="pattern-name" style="font-size: var(--text-base)">Web Search</h3>
+            <p class="pattern-desc" style="font-size: var(--text-xs)">Search the web for real-time information</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Screen 2: Configuring the toolset -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Fine-Tuning Your Toolset</h2>
+        <p>Sometimes you want Claude to have <em>less</em> power, not more. If your agent only needs to process files locally — no internet access needed — disable the web tools.</p>
+
+        <div class="translation-block animate-in">
+          <div class="translation-code">
+            <span class="translation-label">CODE</span>
+            <pre><code>
+<span class="code-line"><span class="code-property">tools</span>=[{</span>
+<span class="code-line">    <span class="code-string">"type"</span>: <span class="code-string">"agent_toolset_20260401"</span>,</span>
+<span class="code-line">    <span class="code-string">"configs"</span>: [</span>
+<span class="code-line">        {<span class="code-string">"name"</span>: <span class="code-string">"web_fetch"</span>, <span class="code-string">"enabled"</span>: <span class="code-keyword">False</span>},</span>
+<span class="code-line">        {<span class="code-string">"name"</span>: <span class="code-string">"web_search"</span>, <span class="code-string">"enabled"</span>: <span class="code-keyword">False</span>},</span>
+<span class="code-line">    ]</span>
+<span class="code-line">}]</span>
+            </code></pre>
+          </div>
+          <div class="translation-english">
+            <span class="translation-label">PLAIN ENGLISH</span>
+            <div class="translation-lines">
+              <p class="tl">Here are the tools we want this agent to have...</p>
+              <p class="tl">Enable the full built-in toolset...</p>
+              <p class="tl">...but override the defaults for specific tools:</p>
+              <p class="tl">Turn off web_fetch — no downloading content from URLs.</p>
+              <p class="tl">Turn off web_search — no searching the internet either.</p>
+              <p class="tl">(close the list of overrides)</p>
+              <p class="tl">(close the tools list)</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout-info animate-in" style="margin-top: var(--space-6)">
+          <strong>Why disable tools?</strong> Principle of least privilege — if your agent doesn't need internet access, don't give it internet access. This reduces the chance of unexpected behavior and makes your agent easier to audit.
+        </div>
+      </section>
+
+      <!-- Screen 3: Custom tools concept -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Custom Tools: Extending Claude's Reach</h2>
+        <p>The built-in tools work inside the container. But what if Claude needs to talk to <em>your</em> systems — your database, your Slack workspace, your payment processor?</p>
+        <p>That's what <strong>custom tools</strong> are for. You define what the tool does; Claude decides when to call it.</p>
+
+        <div style="background: var(--color-surface); border-radius: var(--radius-lg); padding: var(--space-6); box-shadow: var(--shadow-md); margin: var(--space-6) 0">
+          <h3 style="margin-bottom: var(--space-4)">How the contract works:</h3>
+          <div style="display: flex; flex-direction: column; gap: var(--space-4)">
+            <div style="display: flex; gap: var(--space-4); align-items: flex-start">
+              <div style="background: var(--color-accent); color: white; border-radius: var(--radius-full); width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; font-size: var(--text-sm)">1</div>
+              <p style="margin: 0"><strong>You define the tool</strong> — its name, description, and what parameters it accepts. Written in <span data-tooltip="JSON Schema is a standard format for describing the structure of a JSON object. It defines what fields exist, what types they should be, and which ones are required." style="cursor:pointer; border-bottom: 1px dashed var(--color-text-muted)">JSON Schema</span>.</p>
+            </div>
+            <div style="display: flex; gap: var(--space-4); align-items: flex-start">
+              <div style="background: var(--color-accent); color: white; border-radius: var(--radius-full); width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; font-size: var(--text-sm)">2</div>
+              <p style="margin: 0"><strong>Claude decides when to call it</strong> — based on the task at hand, Claude determines when and how to invoke your tool.</p>
+            </div>
+            <div style="display: flex; gap: var(--space-4); align-items: flex-start">
+              <div style="background: var(--color-accent); color: white; border-radius: var(--radius-full); width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; font-size: var(--text-sm)">3</div>
+              <p style="margin: 0"><strong>Your code executes it</strong> — Claude emits a <code style="font-size: var(--text-xs); background: var(--color-bg-code); color: #FAB387; padding: 2px 6px; border-radius: 4px">agent.tool_use</code> event; you run the actual function and send back a <code style="font-size: var(--text-xs); background: var(--color-bg-code); color: #A6E3A1; padding: 2px 6px; border-radius: 4px">tool.result</code> event.</p>
+            </div>
+            <div style="display: flex; gap: var(--space-4); align-items: flex-start">
+              <div style="background: var(--color-accent); color: white; border-radius: var(--radius-full); width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; font-size: var(--text-sm)">4</div>
+              <p style="margin: 0"><strong>Claude continues</strong> — it uses your result to decide the next action.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Screen 4: Custom tool code translation -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Defining a Custom Tool</h2>
+        <p>Here's a real custom tool definition — a weather lookup that Claude can call whenever it needs current conditions:</p>
+
+        <div class="translation-block animate-in">
+          <div class="translation-code">
+            <span class="translation-label">CODE</span>
+            <pre><code>
+<span class="code-line">{</span>
+<span class="code-line">  <span class="code-string">"type"</span>: <span class="code-string">"custom"</span>,</span>
+<span class="code-line">  <span class="code-string">"name"</span>: <span class="code-string">"get_weather"</span>,</span>
+<span class="code-line">  <span class="code-string">"description"</span>: <span class="code-string">"Get current weather for a location"</span>,</span>
+<span class="code-line">  <span class="code-string">"input_schema"</span>: {</span>
+<span class="code-line">    <span class="code-string">"type"</span>: <span class="code-string">"object"</span>,</span>
+<span class="code-line">    <span class="code-string">"properties"</span>: {</span>
+<span class="code-line">      <span class="code-string">"location"</span>: {<span class="code-string">"type"</span>: <span class="code-string">"string"</span>}</span>
+<span class="code-line">    },</span>
+<span class="code-line">    <span class="code-string">"required"</span>: [<span class="code-string">"location"</span>]</span>
+<span class="code-line">  }</span>
+<span class="code-line">}</span>
+            </code></pre>
+          </div>
+          <div class="translation-english">
+            <span class="translation-label">PLAIN ENGLISH</span>
+            <div class="translation-lines">
+              <p class="tl">Start defining a new tool...</p>
+              <p class="tl">This is a custom tool (not a built-in).</p>
+              <p class="tl">Name it "get_weather" — Claude uses this name when it calls the tool.</p>
+              <p class="tl">A plain-English description Claude reads to understand when to use this tool.</p>
+              <p class="tl">Define what inputs this tool accepts...</p>
+              <p class="tl">The inputs are an object (a group of named values)...</p>
+              <p class="tl">It has one property: "location"...</p>
+              <p class="tl">...which must be a text string (like "Paris" or "New York").</p>
+              <p class="tl">(close the properties section)</p>
+              <p class="tl">The location field is required — Claude must always provide it.</p>
+              <p class="tl">(close the input schema)</p>
+              <p class="tl">(close the tool definition)</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout-success animate-in" style="margin-top: var(--space-6)">
+          <strong>The description is everything.</strong> Claude reads the description to decide when to call your tool. Write it like you're explaining it to a smart person who has never seen your codebase — the more specific, the better Claude's judgment.
+        </div>
+      </section>
+
+      <!-- Screen 5: Quiz -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Tool Decision Time</h2>
+
+        <div class="quiz-container" id="quiz-module4">
+
+          <div class="quiz-question-block"
+               data-correct="option-b"
+               data-explanation-right="Right! Custom tools are for your external systems. The built-in Bash tool can only run commands inside the container — it can't call your private database. A custom tool lets Claude request data from your system, which you then execute and return."
+               data-explanation-wrong="Think about what the built-in tools can access. Bash runs inside a container — can it reach your private database? What mechanism would Claude use to ask you to fetch data?">
+            <h3 class="quiz-question">You want Claude to look up customer data from your private database during a task. How do you enable this?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="option-a" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Use the built-in Bash tool to run database queries directly</span>
+              </button>
+              <button class="quiz-option" data-value="option-b" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Define a custom tool that Claude can call — you execute the DB query when Claude requests it and send back the result</span>
+              </button>
+              <button class="quiz-option" data-value="option-c" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Use web_fetch to call your database's HTTP endpoint</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-question-block"
+               data-correct="option-c"
+               data-explanation-right="Exactly! Disabling web tools means Claude cannot browse the internet or download files. This keeps the agent focused on local file processing and prevents unexpected network calls — useful for privacy-sensitive tasks."
+               data-explanation-wrong="Think about what disabling web_fetch and web_search removes. What can Claude no longer do if those tools are turned off?">
+            <h3 class="quiz-question">You disable web_fetch and web_search in the toolset config. What is the agent no longer able to do?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="option-a" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Read files from the container filesystem</span>
+              </button>
+              <button class="quiz-option" data-value="option-b" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Execute Python scripts with the Bash tool</span>
+              </button>
+              <button class="quiz-option" data-value="option-c" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Browse the internet or download content from URLs</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-question-block"
+               data-correct="option-a"
+               data-explanation-right="Correct! Claude never executes custom tools itself — it emits a request event and waits for you to run the tool and send back the result. This separation keeps Claude safe and your infrastructure in your control."
+               data-explanation-wrong="Remember the contract: Claude requests, you execute. Who actually runs your custom tool code?">
+            <h3 class="quiz-question">When Claude calls your custom get_weather tool, who actually executes the weather API request?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="option-a" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Your application — Claude emits a tool_use event; you run the code and send back the result</span>
+              </button>
+              <button class="quiz-option" data-value="option-b" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Claude itself — it has internet access so it runs the API call directly</span>
+              </button>
+              <button class="quiz-option" data-value="option-c" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Anthropic's infrastructure automatically detects and runs custom tools</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <button class="quiz-check-btn" onclick="checkQuiz('quiz-module4')">Check Answers</button>
+          <button class="quiz-reset-btn" onclick="resetQuiz('quiz-module4')">Try Again</button>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</section>

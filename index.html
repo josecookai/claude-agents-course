@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claude Managed Agents — Interactive Course</title>
+
+  <!-- Google Fonts: Bricolage Grotesque · DM Sans · JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400;1,9..40,500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    :root {
+      --color-accent:       #2A7B9B;
+      --color-accent-hover: #1F6280;
+      --color-accent-light: #E4F2F7;
+      --color-accent-muted: #5A9DB8;
+    }
+  </style>
+
+  <script src="main.js" defer></script>
+</head>
+<body>
+
+  <nav class="nav" id="nav">
+    <div class="progress-bar" id="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+    <div class="nav-inner">
+      <span class="nav-title">Claude Managed Agents</span>
+      <div class="nav-dots" id="nav-dots" role="tablist">
+        <button class="nav-dot" data-target="module-1" data-tooltip="Two Ways to Build" role="tab" aria-label="Module 1: Two Ways to Build"></button>
+        <button class="nav-dot" data-target="module-2" data-tooltip="The Four Core Concepts" role="tab" aria-label="Module 2: The Four Core Concepts"></button>
+        <button class="nav-dot" data-target="module-3" data-tooltip="Your First Session" role="tab" aria-label="Module 3: Your First Session"></button>
+        <button class="nav-dot" data-target="module-4" data-tooltip="The Agent Toolbox" role="tab" aria-label="Module 4: The Agent Toolbox"></button>
+        <button class="nav-dot" data-target="module-5" data-tooltip="Steering the Ship" role="tab" aria-label="Module 5: Steering the Ship"></button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+    <!-- modules/*.html content is assembled here by build.sh -->
+<section class="module" id="module-1" style="background: var(--color-bg)">
+  <div class="module-content">
+    <header class="module-header animate-in">
+      <span class="module-number">01</span>
+      <h1 class="module-title">Two Ways to Build with Claude</h1>
+      <p class="module-subtitle">Anthropic gives you two distinct tools — knowing when to use each one changes everything.</p>
+    </header>
+
+    <div class="module-body">
+
+      <!-- Screen 1: Opening hook -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">You've already used Claude. Now you want to build with it.</h2>
+        <p>Imagine you want Claude to automatically research a topic, write a Python script, run it in a safe environment, and email you the results — all without you being at the keyboard. How do you make that happen?</p>
+        <p>Anthropic gives you two different approaches. They're not interchangeable — they're designed for completely different situations.</p>
+
+        <div class="pattern-cards stagger-children" style="margin-top: var(--space-8)">
+          <div class="pattern-card animate-in">
+            <div class="pattern-icon">✉️</div>
+            <h3 class="pattern-name">Messages <span data-tooltip="An Application Programming Interface — a standardized way for two pieces of software to talk to each other. Like a waiter who takes your order to the kitchen and brings back the food." style="cursor:pointer; border-bottom: 1px dashed var(--color-accent)">API</span></h3>
+            <p class="pattern-desc">You write the loop. You call Claude, handle the response, decide what to do next — it's all under your control. Like driving a car with a manual gearbox.</p>
+          </div>
+          <div class="pattern-card animate-in">
+            <div class="pattern-icon">🤖</div>
+            <h3 class="pattern-name">Claude Managed Agents</h3>
+            <p class="pattern-desc">Anthropic runs the loop. You define the agent and give it a task — the platform handles execution, tools, retries, and state. Like hiring a driver who knows the roads.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Screen 2: Side-by-side comparison -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Side by Side</h2>
+        <p>The same goal — "have Claude do something useful" — looks very different depending on which path you take.</p>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); margin-top: var(--space-6)">
+          <div style="background: var(--color-surface); border-radius: var(--radius-md); padding: var(--space-6); border: 2px solid var(--color-border); box-shadow: var(--shadow-md)">
+            <div style="font-size: var(--text-xs); font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-text-muted); margin-bottom: var(--space-3)">Messages API</div>
+            <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--space-3)">
+              <li style="display: flex; gap: var(--space-2); align-items: flex-start"><span style="color: var(--color-accent); flex-shrink: 0">✓</span> You build your own <span data-tooltip="An agent loop is the cycle where you send a message to Claude, read its response, act on it, then send another message. Repeat until the task is done." style="cursor:pointer; border-bottom: 1px dashed var(--color-text-muted); margin: 0 3px">agent loop</span></li>
+              <li style="display: flex; gap: var(--space-2); align-items: flex-start"><span style="color: var(--color-accent); flex-shrink: 0">✓</span> Fine-grained control over every step</li>
+              <li style="display: flex; gap: var(--space-2); align-items: flex-start"><span style="color: var(--color-accent); flex-shrink: 0">✓</span> Best for short, focused tasks</li>
+              <li style="display: flex; gap: var(--space-2); align-items: flex-start"><span style="color: var(--color-text-muted); flex-shrink: 0">→</span> You manage the <span data-tooltip="Infrastructure means the servers, containers, databases, and networking that your code runs on. Think of it as the plumbing and electrical work behind the walls of a house." style="cursor:pointer; border-bottom: 1px dashed var(--color-text-muted); margin: 0 3px">infrastructure</span></li>
+              <li style="display: flex; gap: var(--space-2); align-items: flex-start"><span style="color: var(--color-text-muted); flex-shrink: 0">→</span> You handle tool execution yourself</li>
+            </ul>
+          </div>
+          <div style="background: var(--color-accent-light); border-radius: var(--radius-md); padding: var(--space-6); border: 2px solid var(--color-accent); box-shadow: var(--shadow-md)">
+            <div style="font-size: var(--text-xs); font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-accent); margin-bottom: var(--space-3)">Claude Managed Agents</div>
+            <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--space-3)">
+              <li style="display: flex; gap: var(--space-2); align-items: flex-start"><span style="color: var(--color-accent); flex-shrink: 0">✓</span> Anthropic runs the agent loop for you</li>
+              <li style="display: flex; gap: var(--space-2); align-items: flex-start"><span style="color: var(--color-accent); flex-shrink: 0">✓</span> Built-in tools: bash, files, web search</li>
+              <li style="display: flex; gap: var(--space-2); align-items: flex-start"><span style="color: var(--color-accent); flex-shrink: 0">✓</span> Designed for long-running, multi-step tasks</li>
+              <li style="display: flex; gap: var(--space-2); align-items: flex-start"><span style="color: var(--color-accent); flex-shrink: 0">✓</span> Secure cloud containers included</li>
+              <li style="display: flex; gap: var(--space-2); align-items: flex-start"><span style="color: var(--color-accent); flex-shrink: 0">✓</span> Minimal infrastructure setup needed</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout callout-info animate-in" style="margin-top: var(--space-8)">
+          <strong>The key insight:</strong> Managed Agents is not "Messages API with extras." It's a fundamentally different product — you hand off execution to Anthropic's infrastructure instead of running it yourself.
+        </div>
+      </section>
+
+      <!-- Screen 3: When to use which -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Choose Your Tool</h2>
+        <p>Think about the task you're trying to automate. Ask yourself these questions:</p>
+
+        <div style="display: flex; flex-direction: column; gap: var(--space-4); margin-top: var(--space-6)">
+          <div style="background: var(--color-surface-warm); border-left: 4px solid var(--color-actor-1); border-radius: 0 var(--radius-md) var(--radius-md) 0; padding: var(--space-5)">
+            <div style="font-weight: 600; margin-bottom: var(--space-2)">Use <span style="color: var(--color-actor-1)">Messages API</span> when...</div>
+            <ul style="margin: 0; padding-left: var(--space-5); display: flex; flex-direction: column; gap: var(--space-1)">
+              <li>You need custom logic between Claude calls</li>
+              <li>The task finishes in seconds, not minutes</li>
+              <li>You already have your own server or infrastructure</li>
+              <li>You want to control exactly which tools run and when</li>
+            </ul>
+          </div>
+          <div style="background: var(--color-accent-light); border-left: 4px solid var(--color-accent); border-radius: 0 var(--radius-md) var(--radius-md) 0; padding: var(--space-5)">
+            <div style="font-weight: 600; margin-bottom: var(--space-2)">Use <span style="color: var(--color-accent)">Managed Agents</span> when...</div>
+            <ul style="margin: 0; padding-left: var(--space-5); display: flex; flex-direction: column; gap: var(--space-1)">
+              <li>The task runs for minutes or hours</li>
+              <li>Claude needs to run code, browse the web, or edit files</li>
+              <li>You don't want to build and maintain a sandbox environment</li>
+              <li>You want to send a task and check back on the result later</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Screen 4: Group chat animation -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">How They Think About Themselves</h2>
+        <p>Imagine the two approaches could describe themselves. Here's how they'd explain the difference:</p>
+
+        <div class="chat-window" id="chat-module1">
+          <div class="chat-messages">
+            <div class="chat-message" data-msg="0" data-sender="you" style="display:none">
+              <div class="chat-avatar" style="background: var(--color-actor-4)">You</div>
+              <div class="chat-bubble">
+                <span class="chat-sender" style="color: var(--color-actor-4)">You</span>
+                <p>I want Claude to research 10 competitors, write a report, and email it to me every Monday. Which of you should I use?</p>
+              </div>
+            </div>
+            <div class="chat-message" data-msg="1" data-sender="messages-api" style="display:none">
+              <div class="chat-avatar" style="background: var(--color-actor-1)">API</div>
+              <div class="chat-bubble">
+                <span class="chat-sender" style="color: var(--color-actor-1)">Messages API</span>
+                <p>I can do it — but you will need to write the loop yourself. Call me for each competitor, collect results, format the report, then call your email service. You build and host all of that.</p>
+              </div>
+            </div>
+            <div class="chat-message" data-msg="2" data-sender="managed-agents" style="display:none">
+              <div class="chat-avatar" style="background: var(--color-accent)">MGA</div>
+              <div class="chat-bubble">
+                <span class="chat-sender" style="color: var(--color-accent)">Managed Agents</span>
+                <p>That task is exactly what I am built for. Create me once, schedule a session every Monday, and I handle the research, writing, and sending — in a secure cloud container, no infrastructure needed from you.</p>
+              </div>
+            </div>
+            <div class="chat-message" data-msg="3" data-sender="you" style="display:none">
+              <div class="chat-avatar" style="background: var(--color-actor-4)">You</div>
+              <div class="chat-bubble">
+                <span class="chat-sender" style="color: var(--color-actor-4)">You</span>
+                <p>What if I just want to ask Claude a single question and display the answer on my website?</p>
+              </div>
+            </div>
+            <div class="chat-message" data-msg="4" data-sender="messages-api" style="display:none">
+              <div class="chat-avatar" style="background: var(--color-actor-1)">API</div>
+              <div class="chat-bubble">
+                <span class="chat-sender" style="color: var(--color-actor-1)">Messages API</span>
+                <p>That is my sweet spot. One request, one response, done. Lightweight and fast.</p>
+              </div>
+            </div>
+            <div class="chat-message" data-msg="5" data-sender="managed-agents" style="display:none">
+              <div class="chat-avatar" style="background: var(--color-accent)">MGA</div>
+              <div class="chat-bubble">
+                <span class="chat-sender" style="color: var(--color-accent)">Managed Agents</span>
+                <p>For a single question? Use the Messages API. I am designed for complex, long-running work — I would be overkill for a single lookup.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="chat-typing" style="display:none">
+            <div class="chat-avatar" style="background: var(--color-text-muted)">…</div>
+            <div class="chat-typing-dots">
+              <span class="typing-dot"></span>
+              <span class="typing-dot"></span>
+              <span class="typing-dot"></span>
+            </div>
+          </div>
+
+          <div class="chat-controls">
+            <button class="btn chat-next-btn">Next Message</button>
+            <button class="btn chat-all-btn">Play All</button>
+            <button class="btn chat-reset-btn">Replay</button>
+            <span class="chat-progress"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Screen 5: Quiz -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Check Your Understanding</h2>
+
+        <div class="quiz-container" id="quiz-module1">
+
+          <div class="quiz-question-block"
+               data-correct="option-b"
+               data-explanation-right="Exactly! Long-running tasks that need cloud infrastructure and tool execution are precisely what Managed Agents is designed for."
+               data-explanation-wrong="Not quite — think about which product is designed for tasks that need to run for minutes or hours, with built-in tool execution.">
+            <h3 class="quiz-question">You want to build a bot that monitors a GitHub repository every hour, summarizes new issues, and posts updates to Slack. Which approach fits best?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="option-a" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Messages API — it gives you more control over the logic</span>
+              </button>
+              <button class="quiz-option" data-value="option-b" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Claude Managed Agents — it handles long-running tasks with built-in tools and no infrastructure setup</span>
+              </button>
+              <button class="quiz-option" data-value="option-c" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Both are equally good for this use case</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-question-block"
+               data-correct="option-a"
+               data-explanation-right="Correct! A single-turn Q&amp;A with instant display is the classic Messages API use case — lightweight, fast, no need for containers or long-running execution."
+               data-explanation-wrong="Think about complexity. This task is one request, one response. Which product is optimized for that?">
+            <h3 class="quiz-question">A user types a question on your website and you want Claude to answer it instantly in the browser. Which approach is the right fit?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="option-a" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Messages API — single request, single response, fast and lightweight</span>
+              </button>
+              <button class="quiz-option" data-value="option-b" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Claude Managed Agents — it handles all interactions with Claude</span>
+              </button>
+              <button class="quiz-option" data-value="option-c" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Neither — you need a different product entirely</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-question-block"
+               data-correct="option-c"
+               data-explanation-right="Exactly! You don&apos;t have to choose just one. Many applications use the Messages API for interactive chat while using Managed Agents for background autonomous work."
+               data-explanation-wrong="Think broader — these are not exclusive choices. Could both be useful in the same app?">
+            <h3 class="quiz-question">You're building an app with both a live chat interface AND a nightly background task that analyzes data. What's the best strategy?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="option-a" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Use Messages API for everything — keep it consistent</span>
+              </button>
+              <button class="quiz-option" data-value="option-b" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Use Managed Agents for everything — it's more powerful</span>
+              </button>
+              <button class="quiz-option" data-value="option-c" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Use Messages API for the chat, Managed Agents for the nightly background task</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <button class="quiz-check-btn" onclick="checkQuiz('quiz-module1')">Check Answers</button>
+          <button class="quiz-reset-btn" onclick="resetQuiz('quiz-module1')">Try Again</button>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</section>
+<section class="module" id="module-2" style="background: var(--color-bg-warm)">
+  <div class="module-content">
+    <header class="module-header animate-in">
+      <span class="module-number">02</span>
+      <h1 class="module-title">The Four Core Concepts</h1>
+      <p class="module-subtitle">Every Managed Agent interaction is built from four building blocks. Master these and everything else clicks.</p>
+    </header>
+
+    <div class="module-body">
+
+      <!-- Screen 1: The LEGO metaphor -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Think of It Like a Film Production</h2>
+        <p>Making a movie requires four things: a <strong>script and cast</strong>, a <strong>studio</strong> to film in, an actual <strong>shoot day</strong>, and <strong>communication</strong> between director and crew. Managed Agents works the same way.</p>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); margin-top: var(--space-8)">
+
+          <div class="animate-in" style="background: var(--color-surface); border-radius: var(--radius-lg); padding: var(--space-6); box-shadow: var(--shadow-md); border-top: 4px solid var(--color-actor-1)">
+            <div style="font-size: 2rem; margin-bottom: var(--space-3)">🧠</div>
+            <h3 style="color: var(--color-actor-1); margin-bottom: var(--space-2)">Agent</h3>
+            <p style="color: var(--color-text-secondary); font-size: var(--text-sm)">The script, cast, and director in one. Defines the model, personality (<span data-tooltip="A system prompt is a set of instructions you give Claude before the conversation starts. It shapes Claude's behavior, tone, and knowledge for the whole session." style="cursor:pointer; border-bottom: 1px dashed var(--color-text-muted)">system prompt</span>), available tools, and capabilities.</p>
+          </div>
+
+          <div class="animate-in" style="background: var(--color-surface); border-radius: var(--radius-lg); padding: var(--space-6); box-shadow: var(--shadow-md); border-top: 4px solid var(--color-actor-2)">
+            <div style="font-size: 2rem; margin-bottom: var(--space-3)">🏗️</div>
+            <h3 style="color: var(--color-actor-2); margin-bottom: var(--space-2)">Environment</h3>
+            <p style="color: var(--color-text-secondary); font-size: var(--text-sm)">The studio. A cloud <span data-tooltip="A container is a lightweight, isolated computing environment — like a mini-computer that only exists while your agent is running. It has its own file system, network, and installed software." style="cursor:pointer; border-bottom: 1px dashed var(--color-text-muted)">container</span> with pre-installed packages, networking rules, and a file system. Where the actual work happens.</p>
+          </div>
+
+          <div class="animate-in" style="background: var(--color-surface); border-radius: var(--radius-lg); padding: var(--space-6); box-shadow: var(--shadow-md); border-top: 4px solid var(--color-actor-3)">
+            <div style="font-size: 2rem; margin-bottom: var(--space-3)">🎬</div>
+            <h3 style="color: var(--color-actor-3); margin-bottom: var(--space-2)">Session</h3>
+            <p style="color: var(--color-text-secondary); font-size: var(--text-sm)">The shoot day. A single running instance of your agent inside an environment, working on a specific task. One session = one job.</p>
+          </div>
+
+          <div class="animate-in" style="background: var(--color-surface); border-radius: var(--radius-lg); padding: var(--space-6); box-shadow: var(--shadow-md); border-top: 4px solid var(--color-actor-4)">
+            <div style="font-size: 2rem; margin-bottom: var(--space-3)">📡</div>
+            <h3 style="color: var(--color-actor-4); margin-bottom: var(--space-2)">Events</h3>
+            <p style="color: var(--color-text-secondary); font-size: var(--text-sm)">The walkie-talkie between you and the crew. Messages your app sends to the agent (tasks, instructions) and messages the agent sends back (progress, results).</p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Screen 2: Agent deep-dive with code translation -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">The Agent: Your AI's DNA</h2>
+        <p>You create an Agent <em>once</em> and reuse it across many sessions. Think of it as a saved configuration — a reusable recipe for a specific kind of work.</p>
+
+        <div class="translation-block animate-in">
+          <div class="translation-code">
+            <span class="translation-label">CODE</span>
+            <pre><code>
+<span class="code-line"><span class="code-variable">agent</span> = <span class="code-variable">client</span>.<span class="code-property">beta</span>.<span class="code-property">agents</span>.<span class="code-function">create</span>(</span>
+<span class="code-line">    <span class="code-property">name</span>=<span class="code-string">"Coding Assistant"</span>,</span>
+<span class="code-line">    <span class="code-property">model</span>=<span class="code-string">"claude-sonnet-4-6"</span>,</span>
+<span class="code-line">    <span class="code-property">system</span>=<span class="code-string">"You are a helpful coding assistant."</span>,</span>
+<span class="code-line">    <span class="code-property">tools</span>=[{<span class="code-string">"type"</span>: <span class="code-string">"agent_toolset_20260401"</span>}],</span>
+<span class="code-line">)</span>
+            </code></pre>
+          </div>
+          <div class="translation-english">
+            <span class="translation-label">PLAIN ENGLISH</span>
+            <div class="translation-lines">
+              <p class="tl">Create a new agent and save it to a variable called <code>agent</code>.</p>
+              <p class="tl">Give it a human-readable name so you can find it later.</p>
+              <p class="tl">Choose which Claude model powers this agent — like choosing an engine for a car.</p>
+              <p class="tl">Write its personality and instructions — this shapes how it behaves in every session.</p>
+              <p class="tl">Give it the full built-in toolset: bash, file editing, web search, and more.</p>
+              <p class="tl">Close the call. The API returns an agent with a unique ID you save and reuse.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout-success animate-in" style="margin-top: var(--space-6)">
+          <strong>Aha! moment:</strong> The agent's ID is like a template ID. You create it once and reference it every time you start a new session — no need to re-define the model, tools, or system prompt each time.
+        </div>
+      </section>
+
+      <!-- Screen 3: Environment + Session -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Environment: The Sandbox Your Agent Lives In</h2>
+        <p>An Environment is a cloud container — a sealed-off mini-computer that exists for the duration of a session. Your agent runs code here, reads and writes files here, and makes network calls here.</p>
+
+        <div style="display: flex; flex-direction: column; gap: var(--space-4); margin: var(--space-6) 0">
+          <div style="display: flex; gap: var(--space-4); align-items: center; background: var(--color-surface); padding: var(--space-4); border-radius: var(--radius-md); box-shadow: var(--shadow-sm)">
+            <span style="font-size: 1.5rem; flex-shrink: 0">📦</span>
+            <div>
+              <strong>Pre-installed packages</strong>
+              <p style="margin: 0; color: var(--color-text-secondary); font-size: var(--text-sm)">Python, Node.js, Go, and common libraries are already available. Your agent can run code without any setup.</p>
+            </div>
+          </div>
+          <div style="display: flex; gap: var(--space-4); align-items: center; background: var(--color-surface); padding: var(--space-4); border-radius: var(--radius-md); box-shadow: var(--shadow-sm)">
+            <span style="font-size: 1.5rem; flex-shrink: 0">🌐</span>
+            <div>
+              <strong>Configurable networking</strong>
+              <p style="margin: 0; color: var(--color-text-secondary); font-size: var(--text-sm)">You control whether the agent can access the internet. "Unrestricted" means full web access; "none" means fully isolated.</p>
+            </div>
+          </div>
+          <div style="display: flex; gap: var(--space-4); align-items: center; background: var(--color-surface); padding: var(--space-4); border-radius: var(--radius-md); box-shadow: var(--shadow-sm)">
+            <span style="font-size: 1.5rem; flex-shrink: 0">📁</span>
+            <div>
+              <strong>Persistent file system within a session</strong>
+              <p style="margin: 0; color: var(--color-text-secondary); font-size: var(--text-sm)">Files your agent creates persist for the whole session. It can write a script, run it, read the output, and act on the results — all within one job.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout-info animate-in">
+          <strong>Session = one running instance.</strong> You create an agent (template), start a session (run it now), and the session uses an environment (where it runs). One agent can power thousands of sessions — each with its own isolated environment.
+        </div>
+      </section>
+
+      <!-- Screen 4: Events -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Events: The Conversation With Your Agent</h2>
+        <p>Events are how you and your agent communicate during a session. Think of it as a two-way radio channel — you send messages, it sends back updates.</p>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); margin: var(--space-6) 0">
+          <div style="background: var(--color-surface); border-radius: var(--radius-md); padding: var(--space-5); border-left: 4px solid var(--color-actor-4)">
+            <div style="font-size: var(--text-xs); font-family: var(--font-mono); text-transform: uppercase; color: var(--color-actor-4); margin-bottom: var(--space-3)">You → Agent</div>
+            <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--space-2)">
+              <li><code style="font-size: var(--text-xs); background: var(--color-bg-code); color: #A6E3A1; padding: 2px 6px; border-radius: 4px">user.message</code> — give the agent a task</li>
+              <li><code style="font-size: var(--text-xs); background: var(--color-bg-code); color: #A6E3A1; padding: 2px 6px; border-radius: 4px">tool.result</code> — send back results from your custom tools</li>
+            </ul>
+          </div>
+          <div style="background: var(--color-surface); border-radius: var(--radius-md); padding: var(--space-5); border-left: 4px solid var(--color-accent)">
+            <div style="font-size: var(--text-xs); font-family: var(--font-mono); text-transform: uppercase; color: var(--color-accent); margin-bottom: var(--space-3)">Agent → You</div>
+            <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--space-2)">
+              <li><code style="font-size: var(--text-xs); background: var(--color-bg-code); color: #A6E3A1; padding: 2px 6px; border-radius: 4px">agent.message</code> — Claude is speaking</li>
+              <li><code style="font-size: var(--text-xs); background: var(--color-bg-code); color: #FAB387; padding: 2px 6px; border-radius: 4px">agent.tool_use</code> — Claude is using a tool</li>
+              <li><code style="font-size: var(--text-xs); background: var(--color-bg-code); color: #CBA6F7; padding: 2px 6px; border-radius: 4px">session.status_idle</code> — task is done</li>
+            </ul>
+          </div>
+        </div>
+
+        <p>Events are delivered via <span data-tooltip="SSE (Server-Sent Events) is a way for a server to push real-time updates to your browser or app — like a live ticker. Your app opens one connection and data flows in as it becomes available." style="cursor:pointer; border-bottom: 1px dashed var(--color-accent)">SSE (Server-Sent Events)</span> — a live stream that keeps flowing as the agent works. You don't wait for the whole response; you see each step as it happens.</p>
+      </section>
+
+      <!-- Screen 5: Drag and drop quiz -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Match the Concepts</h2>
+        <p>Drag each concept to its correct description.</p>
+
+        <div class="dnd-container" id="dnd-module2">
+          <div class="dnd-chips">
+            <div class="dnd-chip" draggable="true" data-answer="agent">Agent</div>
+            <div class="dnd-chip" draggable="true" data-answer="environment">Environment</div>
+            <div class="dnd-chip" draggable="true" data-answer="session">Session</div>
+            <div class="dnd-chip" draggable="true" data-answer="events">Events</div>
+          </div>
+          <div class="dnd-zones">
+            <div class="dnd-zone" data-correct="agent">
+              <p class="dnd-zone-label">The model, system prompt, and tools — defined once, reused across many tasks</p>
+              <div class="dnd-zone-target">Drop here</div>
+            </div>
+            <div class="dnd-zone" data-correct="environment">
+              <p class="dnd-zone-label">A cloud container with pre-installed packages and configurable networking where code actually runs</p>
+              <div class="dnd-zone-target">Drop here</div>
+            </div>
+            <div class="dnd-zone" data-correct="session">
+              <p class="dnd-zone-label">One running instance of an agent doing a specific task</p>
+              <div class="dnd-zone-target">Drop here</div>
+            </div>
+            <div class="dnd-zone" data-correct="events">
+              <p class="dnd-zone-label">The real-time messages flowing between your app and the agent while it works</p>
+              <div class="dnd-zone-target">Drop here</div>
+            </div>
+          </div>
+          <button onclick="checkDnD('dnd-module2')">Check Matches</button>
+          <button onclick="resetDnD('dnd-module2')">Reset</button>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</section>
+<section class="module" id="module-3" style="background: var(--color-bg)">
+  <div class="module-content">
+    <header class="module-header animate-in">
+      <span class="module-number">03</span>
+      <h1 class="module-title">Your First Session</h1>
+      <p class="module-subtitle">Trace what happens from the moment you type "run" to the moment your agent says "done."</p>
+    </header>
+
+    <div class="module-body">
+
+      <!-- Screen 1: The opening scenario -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Imagine You Just Sent a Task</h2>
+        <p>You want Claude to write a Python script that generates the first 20 Fibonacci numbers and saves them to a file. You send that instruction to a Managed Agent session.</p>
+        <p>Here's what happens next — in your code, in Anthropic's infrastructure, and in the cloud container — all in the next few seconds.</p>
+
+        <div style="background: var(--color-bg-code); border-radius: var(--radius-lg); padding: var(--space-6); margin-top: var(--space-6); font-family: var(--font-mono); font-size: var(--text-sm)">
+          <div style="color: #6C7086; margin-bottom: var(--space-3)">// The task you send:</div>
+          <div style="color: #A6E3A1">"Create a Python script that generates the first 20 Fibonacci</div>
+          <div style="color: #A6E3A1"> numbers and saves them to fibonacci.txt"</div>
+          <div style="margin-top: var(--space-4); color: #6C7086">// What Claude does next (you see this in real-time):</div>
+          <div style="margin-top: var(--space-2); color: #CDD6F4">I'll create a Python script that generates Fibonacci numbers.</div>
+          <div style="color: #FAB387">[Using tool: write]</div>
+          <div style="color: #FAB387">[Using tool: bash]</div>
+          <div style="color: #FAB387">[Using tool: bash]</div>
+          <div style="color: #A6E3A1">fibonacci.txt contains the first 20 Fibonacci numbers.</div>
+          <div style="color: #CBA6F7">Agent finished.</div>
+        </div>
+      </section>
+
+      <!-- Screen 2: Flow animation -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">The Five-Step Setup</h2>
+        <p>Before any of that can happen, three things must exist: an Agent, an Environment, and a Session. Watch the setup flow:</p>
+
+        <div class="flow-animation" data-steps='[
+          {"highlight":"flow-actor-1","label":"Step 1: You call the API to create an Agent — define the model, system prompt, and tools. Get back an agent ID."},
+          {"highlight":"flow-actor-2","label":"Step 2: You create an Environment — a cloud container with the packages and network access your agent needs.","packet":true,"from":"actor-1","to":"actor-2"},
+          {"highlight":"flow-actor-3","label":"Step 3: You start a Session that links your agent to your environment. The container boots up.","packet":true,"from":"actor-2","to":"actor-3"},
+          {"highlight":"flow-actor-4","label":"Step 4: You open an SSE stream and send a user message event. Claude receives your task.","packet":true,"from":"actor-3","to":"actor-4"},
+          {"highlight":"flow-actor-4","label":"Step 5: Events flow back in real-time — text, tool calls, status updates — until the agent goes idle."}
+        ]'>
+          <div class="flow-actors">
+            <div class="flow-actor" id="flow-actor-1">
+              <div class="flow-actor-icon">💻</div>
+              <span>Your App</span>
+            </div>
+            <div class="flow-actor" id="flow-actor-2">
+              <div class="flow-actor-icon">🧠</div>
+              <span>Agent + Env</span>
+            </div>
+            <div class="flow-actor" id="flow-actor-3">
+              <div class="flow-actor-icon">📦</div>
+              <span>Session</span>
+            </div>
+            <div class="flow-actor" id="flow-actor-4">
+              <div class="flow-actor-icon">🤖</div>
+              <span>Claude</span>
+            </div>
+          </div>
+
+          <div class="flow-packet" id="flow-packet"></div>
+          <div class="flow-step-label" id="flow-label">Click "Next Step" to trace the flow</div>
+
+          <div class="flow-controls">
+            <button class="btn flow-next-btn">Next Step</button>
+            <button class="btn flow-reset-btn">Restart</button>
+            <span class="flow-progress"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Screen 3: Code translation — Python example -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">What That Looks Like in Code</h2>
+        <p>Here is the actual Python <span data-tooltip="An SDK (Software Development Kit) is a library of pre-written code that makes it easier to use an API. Instead of writing raw HTTP requests, you use the SDK's friendly functions." style="cursor:pointer; border-bottom: 1px dashed var(--color-accent)">SDK</span> code to start a session and stream results. Every line does something specific:</p>
+
+        <div class="translation-block animate-in">
+          <div class="translation-code">
+            <span class="translation-label">CODE</span>
+            <pre><code>
+<span class="code-line"><span class="code-keyword">with</span> client.beta.sessions.events.<span class="code-function">stream</span>(session.<span class="code-property">id</span>) <span class="code-keyword">as</span> stream:</span>
+<span class="code-line">    client.beta.sessions.events.<span class="code-function">send</span>(</span>
+<span class="code-line">        session.<span class="code-property">id</span>,</span>
+<span class="code-line">        <span class="code-property">events</span>=[{</span>
+<span class="code-line">            <span class="code-string">"type"</span>: <span class="code-string">"user.message"</span>,</span>
+<span class="code-line">            <span class="code-string">"content"</span>: [{<span class="code-string">"type"</span>: <span class="code-string">"text"</span>, <span class="code-string">"text"</span>: <span class="code-string">"Write a fibonacci script"</span>}],</span>
+<span class="code-line">        }],</span>
+<span class="code-line">    )</span>
+<span class="code-line">    <span class="code-keyword">for</span> event <span class="code-keyword">in</span> stream:</span>
+<span class="code-line">        <span class="code-keyword">match</span> event.<span class="code-property">type</span>:</span>
+<span class="code-line">            <span class="code-keyword">case</span> <span class="code-string">"agent.message"</span>:</span>
+<span class="code-line">                <span class="code-function">print</span>(event.<span class="code-property">content</span>)</span>
+<span class="code-line">            <span class="code-keyword">case</span> <span class="code-string">"session.status_idle"</span>:</span>
+<span class="code-line">                <span class="code-keyword">break</span></span>
+            </code></pre>
+          </div>
+          <div class="translation-english">
+            <span class="translation-label">PLAIN ENGLISH</span>
+            <div class="translation-lines">
+              <p class="tl">Open a live stream connection to this session and keep it open while we work...</p>
+              <p class="tl">Now send a message to the agent...</p>
+              <p class="tl">...to this specific session by ID.</p>
+              <p class="tl">The message is wrapped in an events list...</p>
+              <p class="tl">The type "user.message" tells the platform this is from us, not the agent.</p>
+              <p class="tl">The actual text of our instruction goes here.</p>
+              <p class="tl">(Close the message structure)</p>
+              <p class="tl">(Close the send call)</p>
+              <p class="tl">Now loop over every event that arrives from the stream...</p>
+              <p class="tl">Check what kind of event just arrived...</p>
+              <p class="tl">If Claude is speaking (writing text)...</p>
+              <p class="tl">...print it to the console.</p>
+              <p class="tl">If the agent says it is done...</p>
+              <p class="tl">...stop listening and exit the loop.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Screen 4: Group chat — agent reasoning through tools -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Inside the Agent's Mind</h2>
+        <p>While you see a stream of events, here's what's actually happening inside the session — Claude reasoning, calling tools, and checking its own work:</p>
+
+        <div class="chat-window" id="chat-module3">
+          <div class="chat-messages">
+            <div class="chat-message" data-msg="0" data-sender="claude" style="display:none">
+              <div class="chat-avatar" style="background: var(--color-accent)">C</div>
+              <div class="chat-bubble">
+                <span class="chat-sender" style="color: var(--color-accent)">Claude</span>
+                <p>I need to write a Python script. Let me use the write tool to create fibonacci.py first.</p>
+              </div>
+            </div>
+            <div class="chat-message" data-msg="1" data-sender="write-tool" style="display:none">
+              <div class="chat-avatar" style="background: var(--color-actor-3)">W</div>
+              <div class="chat-bubble">
+                <span class="chat-sender" style="color: var(--color-actor-3)">Write Tool</span>
+                <p>Done. fibonacci.py created with 8 lines of code at /workspace/fibonacci.py</p>
+              </div>
+            </div>
+            <div class="chat-message" data-msg="2" data-sender="claude" style="display:none">
+              <div class="chat-avatar" style="background: var(--color-accent)">C</div>
+              <div class="chat-bubble">
+                <span class="chat-sender" style="color: var(--color-accent)">Claude</span>
+                <p>Good. Now let me run it with bash to make sure it actually works and creates the output file.</p>
+              </div>
+            </div>
+            <div class="chat-message" data-msg="3" data-sender="bash-tool" style="display:none">
+              <div class="chat-avatar" style="background: var(--color-actor-5)">B</div>
+              <div class="chat-bubble">
+                <span class="chat-sender" style="color: var(--color-actor-5)">Bash Tool</span>
+                <p>Script ran successfully. Exit code 0. fibonacci.txt was created.</p>
+              </div>
+            </div>
+            <div class="chat-message" data-msg="4" data-sender="claude" style="display:none">
+              <div class="chat-avatar" style="background: var(--color-accent)">C</div>
+              <div class="chat-bubble">
+                <span class="chat-sender" style="color: var(--color-accent)">Claude</span>
+                <p>Let me verify the output is correct by reading the file contents.</p>
+              </div>
+            </div>
+            <div class="chat-message" data-msg="5" data-sender="bash-tool" style="display:none">
+              <div class="chat-avatar" style="background: var(--color-actor-5)">B</div>
+              <div class="chat-bubble">
+                <span class="chat-sender" style="color: var(--color-actor-5)">Bash Tool</span>
+                <p>0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181. Twenty numbers confirmed.</p>
+              </div>
+            </div>
+            <div class="chat-message" data-msg="6" data-sender="claude" style="display:none">
+              <div class="chat-avatar" style="background: var(--color-accent)">C</div>
+              <div class="chat-bubble">
+                <span class="chat-sender" style="color: var(--color-accent)">Claude</span>
+                <p>Task complete. fibonacci.txt contains the first 20 Fibonacci numbers (0 through 4181). Emitting session.status_idle.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="chat-typing" style="display:none">
+            <div class="chat-avatar" style="background: var(--color-text-muted)">…</div>
+            <div class="chat-typing-dots">
+              <span class="typing-dot"></span>
+              <span class="typing-dot"></span>
+              <span class="typing-dot"></span>
+            </div>
+          </div>
+
+          <div class="chat-controls">
+            <button class="btn chat-next-btn">Next Message</button>
+            <button class="btn chat-all-btn">Play All</button>
+            <button class="btn chat-reset-btn">Replay</button>
+            <span class="chat-progress"></span>
+          </div>
+        </div>
+
+        <div class="callout callout-success animate-in" style="margin-top: var(--space-6)">
+          <strong>Vibe coder insight:</strong> Claude doesn't just write the code — it runs it and checks the output. This self-verification loop is what makes Managed Agents reliable for production work, not just demos.
+        </div>
+      </section>
+
+      <!-- Screen 5: Quiz -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Trace It Yourself</h2>
+
+        <div class="quiz-container" id="quiz-module3">
+
+          <div class="quiz-question-block"
+               data-correct="option-b"
+               data-explanation-right="Right! You open the stream first, then send the message. This ensures no events are missed — the stream is ready to catch everything from the moment the agent starts processing."
+               data-explanation-wrong="Look again at the code pattern. The stream is opened with a context manager first, and the message is sent inside that block. Order matters here.">
+            <h3 class="quiz-question">In the Python streaming example, why do you open the stream BEFORE sending the user message?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="option-a" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>It doesn't matter — you could send the message first</span>
+              </button>
+              <button class="quiz-option" data-value="option-b" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>So the stream is ready to receive events from the very first moment the agent starts processing — no events get missed</span>
+              </button>
+              <button class="quiz-option" data-value="option-c" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>The API requires it — the message send call will error if the stream isn't open</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-question-block"
+               data-correct="option-c"
+               data-explanation-right="Exactly! session.status_idle is the signal that the agent has nothing more to do. It's how you know the task is complete and you can stop listening."
+               data-explanation-wrong="Think about what signals completion. The agent doesn't send a special 'done' message — it changes state.">
+            <h3 class="quiz-question">Your agent is running and you're looping over the event stream. How do you know the task is finished?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="option-a" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>The stream closes automatically when the task is done</span>
+              </button>
+              <button class="quiz-option" data-value="option-b" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Claude sends a message saying "Task complete"</span>
+              </button>
+              <button class="quiz-option" data-value="option-c" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>You receive a session.status_idle event — that's your signal to break out of the loop</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-question-block"
+               data-correct="option-a"
+               data-explanation-right="Correct! Claude verified its own work by running the script and reading the output. This self-verification is a key feature of the agent loop — it doesn't just generate code, it executes and checks it."
+               data-explanation-wrong="Look at the chat animation again. After writing the file, Claude ran it AND read the output. Why did it take those extra steps?">
+            <h3 class="quiz-question">In the group chat, Claude used Bash three times instead of just writing the file once. Why?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="option-a" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>To write the file, run it to verify it works, and read the output to confirm correctness — a self-verification loop</span>
+              </button>
+              <button class="quiz-option" data-value="option-b" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Because the write tool only creates empty files — Bash is needed to actually write content</span>
+              </button>
+              <button class="quiz-option" data-value="option-c" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>It was inefficient — it should have done this in one step</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <button class="quiz-check-btn" onclick="checkQuiz('quiz-module3')">Check Answers</button>
+          <button class="quiz-reset-btn" onclick="resetQuiz('quiz-module3')">Try Again</button>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</section>
+<section class="module" id="module-4" style="background: var(--color-bg-warm)">
+  <div class="module-content">
+    <header class="module-header animate-in">
+      <span class="module-number">04</span>
+      <h1 class="module-title">The Agent Toolbox</h1>
+      <p class="module-subtitle">Claude doesn't just generate text — it can take real actions. Here's everything in the toolkit.</p>
+    </header>
+
+    <div class="module-body">
+
+      <!-- Screen 1: The toolbox metaphor -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">A Contractor, Not Just an Advisor</h2>
+        <p>A consultant can tell you what to do. A contractor actually does it. Claude Managed Agents is the contractor — it has real tools it can pick up and use inside the cloud container.</p>
+        <p>When you enable the built-in <span data-tooltip="A toolset is a collection of related tools bundled together. In Managed Agents, the agent_toolset_20260401 gives Claude all eight built-in tools at once — or you can enable only the ones you need." style="cursor:pointer; border-bottom: 1px dashed var(--color-accent)">toolset</span>, Claude gets access to eight capabilities by default:</p>
+
+        <div class="pattern-cards stagger-children" style="grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); margin-top: var(--space-6)">
+          <div class="pattern-card animate-in" style="text-align: center">
+            <div class="pattern-icon">⚡</div>
+            <h3 class="pattern-name" style="font-size: var(--text-base)">Bash</h3>
+            <p class="pattern-desc" style="font-size: var(--text-xs)">Run any shell command in the container</p>
+          </div>
+          <div class="pattern-card animate-in" style="text-align: center">
+            <div class="pattern-icon">📖</div>
+            <h3 class="pattern-name" style="font-size: var(--text-base)">Read</h3>
+            <p class="pattern-desc" style="font-size: var(--text-xs)">Read files from the container filesystem</p>
+          </div>
+          <div class="pattern-card animate-in" style="text-align: center">
+            <div class="pattern-icon">✏️</div>
+            <h3 class="pattern-name" style="font-size: var(--text-base)">Write</h3>
+            <p class="pattern-desc" style="font-size: var(--text-xs)">Create or overwrite files in the container</p>
+          </div>
+          <div class="pattern-card animate-in" style="text-align: center">
+            <div class="pattern-icon">🔧</div>
+            <h3 class="pattern-name" style="font-size: var(--text-base)">Edit</h3>
+            <p class="pattern-desc" style="font-size: var(--text-xs)">Make precise string replacements in files</p>
+          </div>
+          <div class="pattern-card animate-in" style="text-align: center">
+            <div class="pattern-icon">🔍</div>
+            <h3 class="pattern-name" style="font-size: var(--text-base)">Glob</h3>
+            <p class="pattern-desc" style="font-size: var(--text-xs)">Find files matching a pattern like *.py</p>
+          </div>
+          <div class="pattern-card animate-in" style="text-align: center">
+            <div class="pattern-icon">🔎</div>
+            <h3 class="pattern-name" style="font-size: var(--text-base)">Grep</h3>
+            <p class="pattern-desc" style="font-size: var(--text-xs)">Search file contents with regex patterns</p>
+          </div>
+          <div class="pattern-card animate-in" style="text-align: center">
+            <div class="pattern-icon">🌐</div>
+            <h3 class="pattern-name" style="font-size: var(--text-base)">Web Fetch</h3>
+            <p class="pattern-desc" style="font-size: var(--text-xs)">Download content from any URL</p>
+          </div>
+          <div class="pattern-card animate-in" style="text-align: center">
+            <div class="pattern-icon">🔭</div>
+            <h3 class="pattern-name" style="font-size: var(--text-base)">Web Search</h3>
+            <p class="pattern-desc" style="font-size: var(--text-xs)">Search the web for real-time information</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Screen 2: Configuring the toolset -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Fine-Tuning Your Toolset</h2>
+        <p>Sometimes you want Claude to have <em>less</em> power, not more. If your agent only needs to process files locally — no internet access needed — disable the web tools.</p>
+
+        <div class="translation-block animate-in">
+          <div class="translation-code">
+            <span class="translation-label">CODE</span>
+            <pre><code>
+<span class="code-line"><span class="code-property">tools</span>=[{</span>
+<span class="code-line">    <span class="code-string">"type"</span>: <span class="code-string">"agent_toolset_20260401"</span>,</span>
+<span class="code-line">    <span class="code-string">"configs"</span>: [</span>
+<span class="code-line">        {<span class="code-string">"name"</span>: <span class="code-string">"web_fetch"</span>, <span class="code-string">"enabled"</span>: <span class="code-keyword">False</span>},</span>
+<span class="code-line">        {<span class="code-string">"name"</span>: <span class="code-string">"web_search"</span>, <span class="code-string">"enabled"</span>: <span class="code-keyword">False</span>},</span>
+<span class="code-line">    ]</span>
+<span class="code-line">}]</span>
+            </code></pre>
+          </div>
+          <div class="translation-english">
+            <span class="translation-label">PLAIN ENGLISH</span>
+            <div class="translation-lines">
+              <p class="tl">Here are the tools we want this agent to have...</p>
+              <p class="tl">Enable the full built-in toolset...</p>
+              <p class="tl">...but override the defaults for specific tools:</p>
+              <p class="tl">Turn off web_fetch — no downloading content from URLs.</p>
+              <p class="tl">Turn off web_search — no searching the internet either.</p>
+              <p class="tl">(close the list of overrides)</p>
+              <p class="tl">(close the tools list)</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout-info animate-in" style="margin-top: var(--space-6)">
+          <strong>Why disable tools?</strong> Principle of least privilege — if your agent doesn't need internet access, don't give it internet access. This reduces the chance of unexpected behavior and makes your agent easier to audit.
+        </div>
+      </section>
+
+      <!-- Screen 3: Custom tools concept -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Custom Tools: Extending Claude's Reach</h2>
+        <p>The built-in tools work inside the container. But what if Claude needs to talk to <em>your</em> systems — your database, your Slack workspace, your payment processor?</p>
+        <p>That's what <strong>custom tools</strong> are for. You define what the tool does; Claude decides when to call it.</p>
+
+        <div style="background: var(--color-surface); border-radius: var(--radius-lg); padding: var(--space-6); box-shadow: var(--shadow-md); margin: var(--space-6) 0">
+          <h3 style="margin-bottom: var(--space-4)">How the contract works:</h3>
+          <div style="display: flex; flex-direction: column; gap: var(--space-4)">
+            <div style="display: flex; gap: var(--space-4); align-items: flex-start">
+              <div style="background: var(--color-accent); color: white; border-radius: var(--radius-full); width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; font-size: var(--text-sm)">1</div>
+              <p style="margin: 0"><strong>You define the tool</strong> — its name, description, and what parameters it accepts. Written in <span data-tooltip="JSON Schema is a standard format for describing the structure of a JSON object. It defines what fields exist, what types they should be, and which ones are required." style="cursor:pointer; border-bottom: 1px dashed var(--color-text-muted)">JSON Schema</span>.</p>
+            </div>
+            <div style="display: flex; gap: var(--space-4); align-items: flex-start">
+              <div style="background: var(--color-accent); color: white; border-radius: var(--radius-full); width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; font-size: var(--text-sm)">2</div>
+              <p style="margin: 0"><strong>Claude decides when to call it</strong> — based on the task at hand, Claude determines when and how to invoke your tool.</p>
+            </div>
+            <div style="display: flex; gap: var(--space-4); align-items: flex-start">
+              <div style="background: var(--color-accent); color: white; border-radius: var(--radius-full); width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; font-size: var(--text-sm)">3</div>
+              <p style="margin: 0"><strong>Your code executes it</strong> — Claude emits a <code style="font-size: var(--text-xs); background: var(--color-bg-code); color: #FAB387; padding: 2px 6px; border-radius: 4px">agent.tool_use</code> event; you run the actual function and send back a <code style="font-size: var(--text-xs); background: var(--color-bg-code); color: #A6E3A1; padding: 2px 6px; border-radius: 4px">tool.result</code> event.</p>
+            </div>
+            <div style="display: flex; gap: var(--space-4); align-items: flex-start">
+              <div style="background: var(--color-accent); color: white; border-radius: var(--radius-full); width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; font-size: var(--text-sm)">4</div>
+              <p style="margin: 0"><strong>Claude continues</strong> — it uses your result to decide the next action.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Screen 4: Custom tool code translation -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Defining a Custom Tool</h2>
+        <p>Here's a real custom tool definition — a weather lookup that Claude can call whenever it needs current conditions:</p>
+
+        <div class="translation-block animate-in">
+          <div class="translation-code">
+            <span class="translation-label">CODE</span>
+            <pre><code>
+<span class="code-line">{</span>
+<span class="code-line">  <span class="code-string">"type"</span>: <span class="code-string">"custom"</span>,</span>
+<span class="code-line">  <span class="code-string">"name"</span>: <span class="code-string">"get_weather"</span>,</span>
+<span class="code-line">  <span class="code-string">"description"</span>: <span class="code-string">"Get current weather for a location"</span>,</span>
+<span class="code-line">  <span class="code-string">"input_schema"</span>: {</span>
+<span class="code-line">    <span class="code-string">"type"</span>: <span class="code-string">"object"</span>,</span>
+<span class="code-line">    <span class="code-string">"properties"</span>: {</span>
+<span class="code-line">      <span class="code-string">"location"</span>: {<span class="code-string">"type"</span>: <span class="code-string">"string"</span>}</span>
+<span class="code-line">    },</span>
+<span class="code-line">    <span class="code-string">"required"</span>: [<span class="code-string">"location"</span>]</span>
+<span class="code-line">  }</span>
+<span class="code-line">}</span>
+            </code></pre>
+          </div>
+          <div class="translation-english">
+            <span class="translation-label">PLAIN ENGLISH</span>
+            <div class="translation-lines">
+              <p class="tl">Start defining a new tool...</p>
+              <p class="tl">This is a custom tool (not a built-in).</p>
+              <p class="tl">Name it "get_weather" — Claude uses this name when it calls the tool.</p>
+              <p class="tl">A plain-English description Claude reads to understand when to use this tool.</p>
+              <p class="tl">Define what inputs this tool accepts...</p>
+              <p class="tl">The inputs are an object (a group of named values)...</p>
+              <p class="tl">It has one property: "location"...</p>
+              <p class="tl">...which must be a text string (like "Paris" or "New York").</p>
+              <p class="tl">(close the properties section)</p>
+              <p class="tl">The location field is required — Claude must always provide it.</p>
+              <p class="tl">(close the input schema)</p>
+              <p class="tl">(close the tool definition)</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout-success animate-in" style="margin-top: var(--space-6)">
+          <strong>The description is everything.</strong> Claude reads the description to decide when to call your tool. Write it like you're explaining it to a smart person who has never seen your codebase — the more specific, the better Claude's judgment.
+        </div>
+      </section>
+
+      <!-- Screen 5: Quiz -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Tool Decision Time</h2>
+
+        <div class="quiz-container" id="quiz-module4">
+
+          <div class="quiz-question-block"
+               data-correct="option-b"
+               data-explanation-right="Right! Custom tools are for your external systems. The built-in Bash tool can only run commands inside the container — it can't call your private database. A custom tool lets Claude request data from your system, which you then execute and return."
+               data-explanation-wrong="Think about what the built-in tools can access. Bash runs inside a container — can it reach your private database? What mechanism would Claude use to ask you to fetch data?">
+            <h3 class="quiz-question">You want Claude to look up customer data from your private database during a task. How do you enable this?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="option-a" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Use the built-in Bash tool to run database queries directly</span>
+              </button>
+              <button class="quiz-option" data-value="option-b" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Define a custom tool that Claude can call — you execute the DB query when Claude requests it and send back the result</span>
+              </button>
+              <button class="quiz-option" data-value="option-c" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Use web_fetch to call your database's HTTP endpoint</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-question-block"
+               data-correct="option-c"
+               data-explanation-right="Exactly! Disabling web tools means Claude cannot browse the internet or download files. This keeps the agent focused on local file processing and prevents unexpected network calls — useful for privacy-sensitive tasks."
+               data-explanation-wrong="Think about what disabling web_fetch and web_search removes. What can Claude no longer do if those tools are turned off?">
+            <h3 class="quiz-question">You disable web_fetch and web_search in the toolset config. What is the agent no longer able to do?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="option-a" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Read files from the container filesystem</span>
+              </button>
+              <button class="quiz-option" data-value="option-b" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Execute Python scripts with the Bash tool</span>
+              </button>
+              <button class="quiz-option" data-value="option-c" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Browse the internet or download content from URLs</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-question-block"
+               data-correct="option-a"
+               data-explanation-right="Correct! Claude never executes custom tools itself — it emits a request event and waits for you to run the tool and send back the result. This separation keeps Claude safe and your infrastructure in your control."
+               data-explanation-wrong="Remember the contract: Claude requests, you execute. Who actually runs your custom tool code?">
+            <h3 class="quiz-question">When Claude calls your custom get_weather tool, who actually executes the weather API request?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="option-a" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Your application — Claude emits a tool_use event; you run the code and send back the result</span>
+              </button>
+              <button class="quiz-option" data-value="option-b" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Claude itself — it has internet access so it runs the API call directly</span>
+              </button>
+              <button class="quiz-option" data-value="option-c" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Anthropic's infrastructure automatically detects and runs custom tools</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <button class="quiz-check-btn" onclick="checkQuiz('quiz-module4')">Check Answers</button>
+          <button class="quiz-reset-btn" onclick="resetQuiz('quiz-module4')">Try Again</button>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</section>
+<section class="module" id="module-5" style="background: var(--color-bg)">
+  <div class="module-content">
+    <header class="module-header animate-in">
+      <span class="module-number">05</span>
+      <h1 class="module-title">Steering the Ship</h1>
+      <p class="module-subtitle">You're not just a bystander. You can guide, redirect, and intervene while your agent works — in real time.</p>
+    </header>
+
+    <div class="module-body">
+
+      <!-- Screen 1: You stay in control -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">The Agent Runs. You Steer.</h2>
+        <p>Think of a Managed Agent session like a ship with autopilot. The autopilot (Claude) handles navigation moment to moment. But you're the captain — you can override, redirect, or stop at any time.</p>
+
+        <div style="display: flex; flex-direction: column; gap: var(--space-4); margin-top: var(--space-6)">
+          <div style="display: flex; gap: var(--space-4); background: var(--color-surface); border-radius: var(--radius-md); padding: var(--space-5); box-shadow: var(--shadow-sm)">
+            <span style="font-size: 1.5rem; flex-shrink: 0">📨</span>
+            <div>
+              <strong>Send a new message mid-task</strong>
+              <p style="margin: 0; color: var(--color-text-secondary); font-size: var(--text-sm)">While the agent is running, you can send additional <code style="font-size: var(--text-xs); background: var(--color-bg-code); color: #A6E3A1; padding: 2px 4px; border-radius: 3px">user.message</code> events. The agent will factor in your new instructions on its next reasoning step.</p>
+            </div>
+          </div>
+          <div style="display: flex; gap: var(--space-4); background: var(--color-surface); border-radius: var(--radius-md); padding: var(--space-5); box-shadow: var(--shadow-sm)">
+            <span style="font-size: 1.5rem; flex-shrink: 0">⛔</span>
+            <div>
+              <strong>Interrupt and change direction</strong>
+              <p style="margin: 0; color: var(--color-text-secondary); font-size: var(--text-sm)">If the agent is going down the wrong path, send an interruption event to stop it and redirect. No need to start a new session from scratch.</p>
+            </div>
+          </div>
+          <div style="display: flex; gap: var(--space-4); background: var(--color-surface); border-radius: var(--radius-md); padding: var(--space-5); box-shadow: var(--shadow-sm)">
+            <span style="font-size: 1.5rem; flex-shrink: 0">🔄</span>
+            <div>
+              <strong>Fetch full event history</strong>
+              <p style="margin: 0; color: var(--color-text-secondary); font-size: var(--text-sm)">All events are persisted server-side. You can disconnect and reconnect to a session, or fetch the complete history to audit exactly what the agent did and why.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Screen 2: Full architecture overview -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">The Full Picture</h2>
+        <p>Let's zoom out and see how all five concepts from this course fit together in a real system:</p>
+
+        <div class="arch-diagram animate-in" style="margin-top: var(--space-6)">
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--space-3); margin-bottom: var(--space-4)">
+
+            <div style="background: var(--color-surface); border-radius: var(--radius-md); padding: var(--space-4); box-shadow: var(--shadow-md); border-top: 3px solid var(--color-actor-1)">
+              <div style="font-size: var(--text-xs); font-family: var(--font-mono); text-transform: uppercase; color: var(--color-actor-1); margin-bottom: var(--space-2)">Your App</div>
+              <div style="display: flex; flex-direction: column; gap: var(--space-2)">
+                <div style="background: var(--color-bg); border-radius: var(--radius-sm); padding: var(--space-2) var(--space-3); font-size: var(--text-xs)">📱 Frontend / Scheduler</div>
+                <div style="background: var(--color-bg); border-radius: var(--radius-sm); padding: var(--space-2) var(--space-3); font-size: var(--text-xs)">🔧 Custom Tool Handler</div>
+                <div style="background: var(--color-bg); border-radius: var(--radius-sm); padding: var(--space-2) var(--space-3); font-size: var(--text-xs)">📡 SSE Event Listener</div>
+              </div>
+            </div>
+
+            <div style="background: var(--color-surface); border-radius: var(--radius-md); padding: var(--space-4); box-shadow: var(--shadow-md); border-top: 3px solid var(--color-accent)">
+              <div style="font-size: var(--text-xs); font-family: var(--font-mono); text-transform: uppercase; color: var(--color-accent); margin-bottom: var(--space-2)">Anthropic Platform</div>
+              <div style="display: flex; flex-direction: column; gap: var(--space-2)">
+                <div style="background: var(--color-accent-light); border-radius: var(--radius-sm); padding: var(--space-2) var(--space-3); font-size: var(--text-xs)">🧠 Agent (model + prompt + tools)</div>
+                <div style="background: var(--color-accent-light); border-radius: var(--radius-sm); padding: var(--space-2) var(--space-3); font-size: var(--text-xs)">🎬 Session (running instance)</div>
+                <div style="background: var(--color-accent-light); border-radius: var(--radius-sm); padding: var(--space-2) var(--space-3); font-size: var(--text-xs)">📮 Event Bus (persisted)</div>
+              </div>
+            </div>
+
+            <div style="background: var(--color-surface); border-radius: var(--radius-md); padding: var(--space-4); box-shadow: var(--shadow-md); border-top: 3px solid var(--color-actor-2)">
+              <div style="font-size: var(--text-xs); font-family: var(--font-mono); text-transform: uppercase; color: var(--color-actor-2); margin-bottom: var(--space-2)">Cloud Container</div>
+              <div style="display: flex; flex-direction: column; gap: var(--space-2)">
+                <div style="background: var(--color-info-light); border-radius: var(--radius-sm); padding: var(--space-2) var(--space-3); font-size: var(--text-xs)">🤖 Claude (model inference)</div>
+                <div style="background: var(--color-info-light); border-radius: var(--radius-sm); padding: var(--space-2) var(--space-3); font-size: var(--text-xs)">⚡ Built-in Tools (bash, files…)</div>
+                <div style="background: var(--color-info-light); border-radius: var(--radius-sm); padding: var(--space-2) var(--space-3); font-size: var(--text-xs)">📁 Session Filesystem</div>
+              </div>
+            </div>
+
+          </div>
+
+          <div style="display: flex; justify-content: center; gap: var(--space-6); color: var(--color-text-secondary); font-size: var(--text-sm); flex-wrap: wrap; padding: var(--space-4); background: var(--color-surface-warm); border-radius: var(--radius-md)">
+            <span>← Events (SSE) →</span>
+            <span>← API Calls →</span>
+            <span>← Tool Results →</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Screen 3: Code translation — checking event types -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Reading the Event Stream</h2>
+        <p>When you process the event stream, three event types matter most for steering behavior:</p>
+
+        <div class="translation-block animate-in">
+          <div class="translation-code">
+            <span class="translation-label">CODE</span>
+            <pre><code>
+<span class="code-line"><span class="code-keyword">for</span> event <span class="code-keyword">in</span> stream:</span>
+<span class="code-line">  <span class="code-keyword">if</span> event.<span class="code-property">type</span> == <span class="code-string">"agent.message"</span>:</span>
+<span class="code-line">    <span class="code-function">display</span>(event.<span class="code-property">content</span>)</span>
+<span class="code-line">  <span class="code-keyword">elif</span> event.<span class="code-property">type</span> == <span class="code-string">"agent.tool_use"</span>:</span>
+<span class="code-line">    <span class="code-function">log</span>(<span class="code-string">f"Using: {event.name}"</span>)</span>
+<span class="code-line">    <span class="code-keyword">if</span> event.<span class="code-property">name</span> == <span class="code-string">"get_weather"</span>:</span>
+<span class="code-line">      result = <span class="code-function">fetch_weather</span>(event.<span class="code-property">input</span>)</span>
+<span class="code-line">      stream.<span class="code-function">send_tool_result</span>(result)</span>
+<span class="code-line">  <span class="code-keyword">elif</span> event.<span class="code-property">type</span> == <span class="code-string">"session.status_idle"</span>:</span>
+<span class="code-line">    <span class="code-keyword">break</span></span>
+            </code></pre>
+          </div>
+          <div class="translation-english">
+            <span class="translation-label">PLAIN ENGLISH</span>
+            <div class="translation-lines">
+              <p class="tl">Keep processing events as they arrive from the stream...</p>
+              <p class="tl">If Claude is sending a text response...</p>
+              <p class="tl">...show it to the user in the UI.</p>
+              <p class="tl">If Claude wants to use a tool...</p>
+              <p class="tl">...log which tool it is calling (good for debugging).</p>
+              <p class="tl">If it is specifically calling our custom weather tool...</p>
+              <p class="tl">...actually run the weather fetch with the inputs Claude provided.</p>
+              <p class="tl">...and send the result back so Claude can continue.</p>
+              <p class="tl">If the agent signals it is done...</p>
+              <p class="tl">...exit the loop. The task is complete.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Screen 4: Vibe coder advantage -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">What You Can Do Now</h2>
+        <p>You've learned the full architecture. Here's what this knowledge unlocks for you as a vibe coder:</p>
+
+        <div style="display: flex; flex-direction: column; gap: var(--space-5); margin-top: var(--space-6)">
+
+          <div style="background: var(--color-surface); border-radius: var(--radius-lg); padding: var(--space-5); box-shadow: var(--shadow-md); display: flex; gap: var(--space-4)">
+            <span style="font-size: 1.5rem; flex-shrink: 0">🎯</span>
+            <div>
+              <strong>Give your AI better instructions</strong>
+              <p style="margin: var(--space-1) 0 0; color: var(--color-text-secondary); font-size: var(--text-sm)">Now you know the difference between "create an agent" (one-time template) and "start a session" (run the task). You can tell an AI assistant exactly what you want with precision.</p>
+            </div>
+          </div>
+
+          <div style="background: var(--color-surface); border-radius: var(--radius-lg); padding: var(--space-5); box-shadow: var(--shadow-md); display: flex; gap: var(--space-4)">
+            <span style="font-size: 1.5rem; flex-shrink: 0">🔍</span>
+            <div>
+              <strong>Debug like an expert</strong>
+              <p style="margin: var(--space-1) 0 0; color: var(--color-text-secondary); font-size: var(--text-sm)">If your agent isn't working right, you know where to look: is the problem in the Agent definition? The Environment setup? The event handling code? You can isolate the layer.</p>
+            </div>
+          </div>
+
+          <div style="background: var(--color-surface); border-radius: var(--radius-lg); padding: var(--space-5); box-shadow: var(--shadow-md); display: flex; gap: var(--space-4)">
+            <span style="font-size: 1.5rem; flex-shrink: 0">🏗️</span>
+            <div>
+              <strong>Make smarter architecture decisions</strong>
+              <p style="margin: var(--space-1) 0 0; color: var(--color-text-secondary); font-size: var(--text-sm)">You know when to use Messages API vs Managed Agents, when to add custom tools vs built-in tools, and when to disable capabilities you don't need. These are senior-level decisions.</p>
+            </div>
+          </div>
+
+          <div style="background: var(--color-accent-light); border-radius: var(--radius-lg); padding: var(--space-5); box-shadow: var(--shadow-md); display: flex; gap: var(--space-4); border: 1px solid var(--color-accent-muted)">
+            <span style="font-size: 1.5rem; flex-shrink: 0">⚡</span>
+            <div>
+              <strong>Build production-quality automation</strong>
+              <p style="margin: var(--space-1) 0 0; color: var(--color-text-secondary); font-size: var(--text-sm)">With persistent sessions, event history, the ability to steer mid-task, and cloud-isolated containers — you have the ingredients for reliable, production-grade autonomous workflows.</p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Screen 5: Final quiz -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Final Challenge</h2>
+        <p>Put it all together. These scenarios require thinking across the whole system.</p>
+
+        <div class="quiz-container" id="quiz-module5">
+
+          <div class="quiz-question-block"
+               data-correct="option-b"
+               data-explanation-right="Exactly right! The Agent is reusable — create it once. But each task run gets its own fresh Session and Environment. This is the core architecture: one agent definition, many isolated executions."
+               data-explanation-wrong="Think about what gets reused vs what gets created fresh. The Agent definition persists — but what about the execution environment and the running instance?">
+            <h3 class="quiz-question">You have a "weekly report generator" agent and you want to run it for 50 different clients. What's the most efficient approach?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="option-a" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Create 50 separate agents — one per client — each with a custom system prompt</span>
+              </button>
+              <button class="quiz-option" data-value="option-b" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Create one agent, then start 50 separate sessions — each gets its own isolated environment and context</span>
+              </button>
+              <button class="quiz-option" data-value="option-c" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Run one session with all 50 clients in the same context to be efficient</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-question-block"
+               data-correct="option-c"
+               data-explanation-right="Spot on! The event history is persisted server-side. You don't need to be connected to capture everything — you can fetch the full history after reconnecting. This makes Managed Agents resilient to connection issues."
+               data-explanation-wrong="Think about where the events are stored. They live on Anthropic's servers, not just in your local memory. What does that mean if you disconnect?">
+            <h3 class="quiz-question">Your SSE stream disconnects in the middle of a long agent task. When you reconnect, what happens to the events you missed?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="option-a" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>They're lost — you need to restart the session</span>
+              </button>
+              <button class="quiz-option" data-value="option-b" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>The agent paused when you disconnected and resumes when you reconnect</span>
+              </button>
+              <button class="quiz-option" data-value="option-c" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Events are persisted server-side — you can fetch the full event history to see everything that happened while you were disconnected</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-question-block"
+               data-correct="option-a"
+               data-explanation-right="Correct! You can send a new user.message event to the running session at any time. Claude will receive it and incorporate your new instructions into its next reasoning step — no restart needed."
+               data-explanation-wrong="You don't have to stop or restart. Think about what the event stream is for — it goes both ways. Can you send events while the session is running?">
+            <h3 class="quiz-question">Your agent is in the middle of a task when you realize the output format is wrong. You want it to switch from JSON to CSV. What do you do?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="option-a" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Send a new user.message event to the running session — Claude will incorporate your new instructions mid-task</span>
+              </button>
+              <button class="quiz-option" data-value="option-b" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Stop the session, update the agent definition, and start a new session</span>
+              </button>
+              <button class="quiz-option" data-value="option-c" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Wait for the task to finish and then post-process the JSON output yourself</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <button class="quiz-check-btn" onclick="checkQuiz('quiz-module5')">Check Answers</button>
+          <button class="quiz-reset-btn" onclick="resetQuiz('quiz-module5')">Try Again</button>
+        </div>
+
+        <div class="callout callout-success animate-in" style="margin-top: var(--space-10)">
+          <strong>You made it! 🎉</strong> You now understand the full Managed Agents architecture — from choosing between the two APIs, through the four core concepts, to writing sessions, using tools, and steering agents mid-task. You're ready to build.
+        </div>
+      </section>
+
+    </div>
+  </div>
+</section>
+  </main>
+
+</body>
+</html>

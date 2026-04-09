@@ -1,0 +1,177 @@
+<section class="module" id="module-2" style="background: var(--color-bg-warm)">
+  <div class="module-content">
+    <header class="module-header animate-in">
+      <span class="module-number">02</span>
+      <h1 class="module-title">The Four Core Concepts</h1>
+      <p class="module-subtitle">Every Managed Agent interaction is built from four building blocks. Master these and everything else clicks.</p>
+    </header>
+
+    <div class="module-body">
+
+      <!-- Screen 1: The LEGO metaphor -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Think of It Like a Film Production</h2>
+        <p>Making a movie requires four things: a <strong>script and cast</strong>, a <strong>studio</strong> to film in, an actual <strong>shoot day</strong>, and <strong>communication</strong> between director and crew. Managed Agents works the same way.</p>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); margin-top: var(--space-8)">
+
+          <div class="animate-in" style="background: var(--color-surface); border-radius: var(--radius-lg); padding: var(--space-6); box-shadow: var(--shadow-md); border-top: 4px solid var(--color-actor-1)">
+            <div style="font-size: 2rem; margin-bottom: var(--space-3)">🧠</div>
+            <h3 style="color: var(--color-actor-1); margin-bottom: var(--space-2)">Agent</h3>
+            <p style="color: var(--color-text-secondary); font-size: var(--text-sm)">The script, cast, and director in one. Defines the model, personality (<span data-tooltip="A system prompt is a set of instructions you give Claude before the conversation starts. It shapes Claude's behavior, tone, and knowledge for the whole session." style="cursor:pointer; border-bottom: 1px dashed var(--color-text-muted)">system prompt</span>), available tools, and capabilities.</p>
+          </div>
+
+          <div class="animate-in" style="background: var(--color-surface); border-radius: var(--radius-lg); padding: var(--space-6); box-shadow: var(--shadow-md); border-top: 4px solid var(--color-actor-2)">
+            <div style="font-size: 2rem; margin-bottom: var(--space-3)">🏗️</div>
+            <h3 style="color: var(--color-actor-2); margin-bottom: var(--space-2)">Environment</h3>
+            <p style="color: var(--color-text-secondary); font-size: var(--text-sm)">The studio. A cloud <span data-tooltip="A container is a lightweight, isolated computing environment — like a mini-computer that only exists while your agent is running. It has its own file system, network, and installed software." style="cursor:pointer; border-bottom: 1px dashed var(--color-text-muted)">container</span> with pre-installed packages, networking rules, and a file system. Where the actual work happens.</p>
+          </div>
+
+          <div class="animate-in" style="background: var(--color-surface); border-radius: var(--radius-lg); padding: var(--space-6); box-shadow: var(--shadow-md); border-top: 4px solid var(--color-actor-3)">
+            <div style="font-size: 2rem; margin-bottom: var(--space-3)">🎬</div>
+            <h3 style="color: var(--color-actor-3); margin-bottom: var(--space-2)">Session</h3>
+            <p style="color: var(--color-text-secondary); font-size: var(--text-sm)">The shoot day. A single running instance of your agent inside an environment, working on a specific task. One session = one job.</p>
+          </div>
+
+          <div class="animate-in" style="background: var(--color-surface); border-radius: var(--radius-lg); padding: var(--space-6); box-shadow: var(--shadow-md); border-top: 4px solid var(--color-actor-4)">
+            <div style="font-size: 2rem; margin-bottom: var(--space-3)">📡</div>
+            <h3 style="color: var(--color-actor-4); margin-bottom: var(--space-2)">Events</h3>
+            <p style="color: var(--color-text-secondary); font-size: var(--text-sm)">The walkie-talkie between you and the crew. Messages your app sends to the agent (tasks, instructions) and messages the agent sends back (progress, results).</p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Screen 2: Agent deep-dive with code translation -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">The Agent: Your AI's DNA</h2>
+        <p>You create an Agent <em>once</em> and reuse it across many sessions. Think of it as a saved configuration — a reusable recipe for a specific kind of work.</p>
+
+        <div class="translation-block animate-in">
+          <div class="translation-code">
+            <span class="translation-label">CODE</span>
+            <pre><code>
+<span class="code-line"><span class="code-variable">agent</span> = <span class="code-variable">client</span>.<span class="code-property">beta</span>.<span class="code-property">agents</span>.<span class="code-function">create</span>(</span>
+<span class="code-line">    <span class="code-property">name</span>=<span class="code-string">"Coding Assistant"</span>,</span>
+<span class="code-line">    <span class="code-property">model</span>=<span class="code-string">"claude-sonnet-4-6"</span>,</span>
+<span class="code-line">    <span class="code-property">system</span>=<span class="code-string">"You are a helpful coding assistant."</span>,</span>
+<span class="code-line">    <span class="code-property">tools</span>=[{<span class="code-string">"type"</span>: <span class="code-string">"agent_toolset_20260401"</span>}],</span>
+<span class="code-line">)</span>
+            </code></pre>
+          </div>
+          <div class="translation-english">
+            <span class="translation-label">PLAIN ENGLISH</span>
+            <div class="translation-lines">
+              <p class="tl">Create a new agent and save it to a variable called <code>agent</code>.</p>
+              <p class="tl">Give it a human-readable name so you can find it later.</p>
+              <p class="tl">Choose which Claude model powers this agent — like choosing an engine for a car.</p>
+              <p class="tl">Write its personality and instructions — this shapes how it behaves in every session.</p>
+              <p class="tl">Give it the full built-in toolset: bash, file editing, web search, and more.</p>
+              <p class="tl">Close the call. The API returns an agent with a unique ID you save and reuse.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout-success animate-in" style="margin-top: var(--space-6)">
+          <strong>Aha! moment:</strong> The agent's ID is like a template ID. You create it once and reference it every time you start a new session — no need to re-define the model, tools, or system prompt each time.
+        </div>
+      </section>
+
+      <!-- Screen 3: Environment + Session -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Environment: The Sandbox Your Agent Lives In</h2>
+        <p>An Environment is a cloud container — a sealed-off mini-computer that exists for the duration of a session. Your agent runs code here, reads and writes files here, and makes network calls here.</p>
+
+        <div style="display: flex; flex-direction: column; gap: var(--space-4); margin: var(--space-6) 0">
+          <div style="display: flex; gap: var(--space-4); align-items: center; background: var(--color-surface); padding: var(--space-4); border-radius: var(--radius-md); box-shadow: var(--shadow-sm)">
+            <span style="font-size: 1.5rem; flex-shrink: 0">📦</span>
+            <div>
+              <strong>Pre-installed packages</strong>
+              <p style="margin: 0; color: var(--color-text-secondary); font-size: var(--text-sm)">Python, Node.js, Go, and common libraries are already available. Your agent can run code without any setup.</p>
+            </div>
+          </div>
+          <div style="display: flex; gap: var(--space-4); align-items: center; background: var(--color-surface); padding: var(--space-4); border-radius: var(--radius-md); box-shadow: var(--shadow-sm)">
+            <span style="font-size: 1.5rem; flex-shrink: 0">🌐</span>
+            <div>
+              <strong>Configurable networking</strong>
+              <p style="margin: 0; color: var(--color-text-secondary); font-size: var(--text-sm)">You control whether the agent can access the internet. "Unrestricted" means full web access; "none" means fully isolated.</p>
+            </div>
+          </div>
+          <div style="display: flex; gap: var(--space-4); align-items: center; background: var(--color-surface); padding: var(--space-4); border-radius: var(--radius-md); box-shadow: var(--shadow-sm)">
+            <span style="font-size: 1.5rem; flex-shrink: 0">📁</span>
+            <div>
+              <strong>Persistent file system within a session</strong>
+              <p style="margin: 0; color: var(--color-text-secondary); font-size: var(--text-sm)">Files your agent creates persist for the whole session. It can write a script, run it, read the output, and act on the results — all within one job.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout-info animate-in">
+          <strong>Session = one running instance.</strong> You create an agent (template), start a session (run it now), and the session uses an environment (where it runs). One agent can power thousands of sessions — each with its own isolated environment.
+        </div>
+      </section>
+
+      <!-- Screen 4: Events -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Events: The Conversation With Your Agent</h2>
+        <p>Events are how you and your agent communicate during a session. Think of it as a two-way radio channel — you send messages, it sends back updates.</p>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); margin: var(--space-6) 0">
+          <div style="background: var(--color-surface); border-radius: var(--radius-md); padding: var(--space-5); border-left: 4px solid var(--color-actor-4)">
+            <div style="font-size: var(--text-xs); font-family: var(--font-mono); text-transform: uppercase; color: var(--color-actor-4); margin-bottom: var(--space-3)">You → Agent</div>
+            <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--space-2)">
+              <li><code style="font-size: var(--text-xs); background: var(--color-bg-code); color: #A6E3A1; padding: 2px 6px; border-radius: 4px">user.message</code> — give the agent a task</li>
+              <li><code style="font-size: var(--text-xs); background: var(--color-bg-code); color: #A6E3A1; padding: 2px 6px; border-radius: 4px">tool.result</code> — send back results from your custom tools</li>
+            </ul>
+          </div>
+          <div style="background: var(--color-surface); border-radius: var(--radius-md); padding: var(--space-5); border-left: 4px solid var(--color-accent)">
+            <div style="font-size: var(--text-xs); font-family: var(--font-mono); text-transform: uppercase; color: var(--color-accent); margin-bottom: var(--space-3)">Agent → You</div>
+            <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--space-2)">
+              <li><code style="font-size: var(--text-xs); background: var(--color-bg-code); color: #A6E3A1; padding: 2px 6px; border-radius: 4px">agent.message</code> — Claude is speaking</li>
+              <li><code style="font-size: var(--text-xs); background: var(--color-bg-code); color: #FAB387; padding: 2px 6px; border-radius: 4px">agent.tool_use</code> — Claude is using a tool</li>
+              <li><code style="font-size: var(--text-xs); background: var(--color-bg-code); color: #CBA6F7; padding: 2px 6px; border-radius: 4px">session.status_idle</code> — task is done</li>
+            </ul>
+          </div>
+        </div>
+
+        <p>Events are delivered via <span data-tooltip="SSE (Server-Sent Events) is a way for a server to push real-time updates to your browser or app — like a live ticker. Your app opens one connection and data flows in as it becomes available." style="cursor:pointer; border-bottom: 1px dashed var(--color-accent)">SSE (Server-Sent Events)</span> — a live stream that keeps flowing as the agent works. You don't wait for the whole response; you see each step as it happens.</p>
+      </section>
+
+      <!-- Screen 5: Drag and drop quiz -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Match the Concepts</h2>
+        <p>Drag each concept to its correct description.</p>
+
+        <div class="dnd-container" id="dnd-module2">
+          <div class="dnd-chips">
+            <div class="dnd-chip" draggable="true" data-answer="agent">Agent</div>
+            <div class="dnd-chip" draggable="true" data-answer="environment">Environment</div>
+            <div class="dnd-chip" draggable="true" data-answer="session">Session</div>
+            <div class="dnd-chip" draggable="true" data-answer="events">Events</div>
+          </div>
+          <div class="dnd-zones">
+            <div class="dnd-zone" data-correct="agent">
+              <p class="dnd-zone-label">The model, system prompt, and tools — defined once, reused across many tasks</p>
+              <div class="dnd-zone-target">Drop here</div>
+            </div>
+            <div class="dnd-zone" data-correct="environment">
+              <p class="dnd-zone-label">A cloud container with pre-installed packages and configurable networking where code actually runs</p>
+              <div class="dnd-zone-target">Drop here</div>
+            </div>
+            <div class="dnd-zone" data-correct="session">
+              <p class="dnd-zone-label">One running instance of an agent doing a specific task</p>
+              <div class="dnd-zone-target">Drop here</div>
+            </div>
+            <div class="dnd-zone" data-correct="events">
+              <p class="dnd-zone-label">The real-time messages flowing between your app and the agent while it works</p>
+              <div class="dnd-zone-target">Drop here</div>
+            </div>
+          </div>
+          <button onclick="checkDnD('dnd-module2')">Check Matches</button>
+          <button onclick="resetDnD('dnd-module2')">Reset</button>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</section>

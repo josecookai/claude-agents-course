@@ -1,0 +1,252 @@
+<section class="module" id="module-5" style="background: var(--color-bg)">
+  <div class="module-content">
+    <header class="module-header animate-in">
+      <span class="module-number">05</span>
+      <h1 class="module-title">Steering the Ship</h1>
+      <p class="module-subtitle">You're not just a bystander. You can guide, redirect, and intervene while your agent works — in real time.</p>
+    </header>
+
+    <div class="module-body">
+
+      <!-- Screen 1: You stay in control -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">The Agent Runs. You Steer.</h2>
+        <p>Think of a Managed Agent session like a ship with autopilot. The autopilot (Claude) handles navigation moment to moment. But you're the captain — you can override, redirect, or stop at any time.</p>
+
+        <div style="display: flex; flex-direction: column; gap: var(--space-4); margin-top: var(--space-6)">
+          <div style="display: flex; gap: var(--space-4); background: var(--color-surface); border-radius: var(--radius-md); padding: var(--space-5); box-shadow: var(--shadow-sm)">
+            <span style="font-size: 1.5rem; flex-shrink: 0">📨</span>
+            <div>
+              <strong>Send a new message mid-task</strong>
+              <p style="margin: 0; color: var(--color-text-secondary); font-size: var(--text-sm)">While the agent is running, you can send additional <code style="font-size: var(--text-xs); background: var(--color-bg-code); color: #A6E3A1; padding: 2px 4px; border-radius: 3px">user.message</code> events. The agent will factor in your new instructions on its next reasoning step.</p>
+            </div>
+          </div>
+          <div style="display: flex; gap: var(--space-4); background: var(--color-surface); border-radius: var(--radius-md); padding: var(--space-5); box-shadow: var(--shadow-sm)">
+            <span style="font-size: 1.5rem; flex-shrink: 0">⛔</span>
+            <div>
+              <strong>Interrupt and change direction</strong>
+              <p style="margin: 0; color: var(--color-text-secondary); font-size: var(--text-sm)">If the agent is going down the wrong path, send an interruption event to stop it and redirect. No need to start a new session from scratch.</p>
+            </div>
+          </div>
+          <div style="display: flex; gap: var(--space-4); background: var(--color-surface); border-radius: var(--radius-md); padding: var(--space-5); box-shadow: var(--shadow-sm)">
+            <span style="font-size: 1.5rem; flex-shrink: 0">🔄</span>
+            <div>
+              <strong>Fetch full event history</strong>
+              <p style="margin: 0; color: var(--color-text-secondary); font-size: var(--text-sm)">All events are persisted server-side. You can disconnect and reconnect to a session, or fetch the complete history to audit exactly what the agent did and why.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Screen 2: Full architecture overview -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">The Full Picture</h2>
+        <p>Let's zoom out and see how all five concepts from this course fit together in a real system:</p>
+
+        <div class="arch-diagram animate-in" style="margin-top: var(--space-6)">
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--space-3); margin-bottom: var(--space-4)">
+
+            <div style="background: var(--color-surface); border-radius: var(--radius-md); padding: var(--space-4); box-shadow: var(--shadow-md); border-top: 3px solid var(--color-actor-1)">
+              <div style="font-size: var(--text-xs); font-family: var(--font-mono); text-transform: uppercase; color: var(--color-actor-1); margin-bottom: var(--space-2)">Your App</div>
+              <div style="display: flex; flex-direction: column; gap: var(--space-2)">
+                <div style="background: var(--color-bg); border-radius: var(--radius-sm); padding: var(--space-2) var(--space-3); font-size: var(--text-xs)">📱 Frontend / Scheduler</div>
+                <div style="background: var(--color-bg); border-radius: var(--radius-sm); padding: var(--space-2) var(--space-3); font-size: var(--text-xs)">🔧 Custom Tool Handler</div>
+                <div style="background: var(--color-bg); border-radius: var(--radius-sm); padding: var(--space-2) var(--space-3); font-size: var(--text-xs)">📡 SSE Event Listener</div>
+              </div>
+            </div>
+
+            <div style="background: var(--color-surface); border-radius: var(--radius-md); padding: var(--space-4); box-shadow: var(--shadow-md); border-top: 3px solid var(--color-accent)">
+              <div style="font-size: var(--text-xs); font-family: var(--font-mono); text-transform: uppercase; color: var(--color-accent); margin-bottom: var(--space-2)">Anthropic Platform</div>
+              <div style="display: flex; flex-direction: column; gap: var(--space-2)">
+                <div style="background: var(--color-accent-light); border-radius: var(--radius-sm); padding: var(--space-2) var(--space-3); font-size: var(--text-xs)">🧠 Agent (model + prompt + tools)</div>
+                <div style="background: var(--color-accent-light); border-radius: var(--radius-sm); padding: var(--space-2) var(--space-3); font-size: var(--text-xs)">🎬 Session (running instance)</div>
+                <div style="background: var(--color-accent-light); border-radius: var(--radius-sm); padding: var(--space-2) var(--space-3); font-size: var(--text-xs)">📮 Event Bus (persisted)</div>
+              </div>
+            </div>
+
+            <div style="background: var(--color-surface); border-radius: var(--radius-md); padding: var(--space-4); box-shadow: var(--shadow-md); border-top: 3px solid var(--color-actor-2)">
+              <div style="font-size: var(--text-xs); font-family: var(--font-mono); text-transform: uppercase; color: var(--color-actor-2); margin-bottom: var(--space-2)">Cloud Container</div>
+              <div style="display: flex; flex-direction: column; gap: var(--space-2)">
+                <div style="background: var(--color-info-light); border-radius: var(--radius-sm); padding: var(--space-2) var(--space-3); font-size: var(--text-xs)">🤖 Claude (model inference)</div>
+                <div style="background: var(--color-info-light); border-radius: var(--radius-sm); padding: var(--space-2) var(--space-3); font-size: var(--text-xs)">⚡ Built-in Tools (bash, files…)</div>
+                <div style="background: var(--color-info-light); border-radius: var(--radius-sm); padding: var(--space-2) var(--space-3); font-size: var(--text-xs)">📁 Session Filesystem</div>
+              </div>
+            </div>
+
+          </div>
+
+          <div style="display: flex; justify-content: center; gap: var(--space-6); color: var(--color-text-secondary); font-size: var(--text-sm); flex-wrap: wrap; padding: var(--space-4); background: var(--color-surface-warm); border-radius: var(--radius-md)">
+            <span>← Events (SSE) →</span>
+            <span>← API Calls →</span>
+            <span>← Tool Results →</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Screen 3: Code translation — checking event types -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Reading the Event Stream</h2>
+        <p>When you process the event stream, three event types matter most for steering behavior:</p>
+
+        <div class="translation-block animate-in">
+          <div class="translation-code">
+            <span class="translation-label">CODE</span>
+            <pre><code>
+<span class="code-line"><span class="code-keyword">for</span> event <span class="code-keyword">in</span> stream:</span>
+<span class="code-line">  <span class="code-keyword">if</span> event.<span class="code-property">type</span> == <span class="code-string">"agent.message"</span>:</span>
+<span class="code-line">    <span class="code-function">display</span>(event.<span class="code-property">content</span>)</span>
+<span class="code-line">  <span class="code-keyword">elif</span> event.<span class="code-property">type</span> == <span class="code-string">"agent.tool_use"</span>:</span>
+<span class="code-line">    <span class="code-function">log</span>(<span class="code-string">f"Using: {event.name}"</span>)</span>
+<span class="code-line">    <span class="code-keyword">if</span> event.<span class="code-property">name</span> == <span class="code-string">"get_weather"</span>:</span>
+<span class="code-line">      result = <span class="code-function">fetch_weather</span>(event.<span class="code-property">input</span>)</span>
+<span class="code-line">      stream.<span class="code-function">send_tool_result</span>(result)</span>
+<span class="code-line">  <span class="code-keyword">elif</span> event.<span class="code-property">type</span> == <span class="code-string">"session.status_idle"</span>:</span>
+<span class="code-line">    <span class="code-keyword">break</span></span>
+            </code></pre>
+          </div>
+          <div class="translation-english">
+            <span class="translation-label">PLAIN ENGLISH</span>
+            <div class="translation-lines">
+              <p class="tl">Keep processing events as they arrive from the stream...</p>
+              <p class="tl">If Claude is sending a text response...</p>
+              <p class="tl">...show it to the user in the UI.</p>
+              <p class="tl">If Claude wants to use a tool...</p>
+              <p class="tl">...log which tool it is calling (good for debugging).</p>
+              <p class="tl">If it is specifically calling our custom weather tool...</p>
+              <p class="tl">...actually run the weather fetch with the inputs Claude provided.</p>
+              <p class="tl">...and send the result back so Claude can continue.</p>
+              <p class="tl">If the agent signals it is done...</p>
+              <p class="tl">...exit the loop. The task is complete.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Screen 4: Vibe coder advantage -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">What You Can Do Now</h2>
+        <p>You've learned the full architecture. Here's what this knowledge unlocks for you as a vibe coder:</p>
+
+        <div style="display: flex; flex-direction: column; gap: var(--space-5); margin-top: var(--space-6)">
+
+          <div style="background: var(--color-surface); border-radius: var(--radius-lg); padding: var(--space-5); box-shadow: var(--shadow-md); display: flex; gap: var(--space-4)">
+            <span style="font-size: 1.5rem; flex-shrink: 0">🎯</span>
+            <div>
+              <strong>Give your AI better instructions</strong>
+              <p style="margin: var(--space-1) 0 0; color: var(--color-text-secondary); font-size: var(--text-sm)">Now you know the difference between "create an agent" (one-time template) and "start a session" (run the task). You can tell an AI assistant exactly what you want with precision.</p>
+            </div>
+          </div>
+
+          <div style="background: var(--color-surface); border-radius: var(--radius-lg); padding: var(--space-5); box-shadow: var(--shadow-md); display: flex; gap: var(--space-4)">
+            <span style="font-size: 1.5rem; flex-shrink: 0">🔍</span>
+            <div>
+              <strong>Debug like an expert</strong>
+              <p style="margin: var(--space-1) 0 0; color: var(--color-text-secondary); font-size: var(--text-sm)">If your agent isn't working right, you know where to look: is the problem in the Agent definition? The Environment setup? The event handling code? You can isolate the layer.</p>
+            </div>
+          </div>
+
+          <div style="background: var(--color-surface); border-radius: var(--radius-lg); padding: var(--space-5); box-shadow: var(--shadow-md); display: flex; gap: var(--space-4)">
+            <span style="font-size: 1.5rem; flex-shrink: 0">🏗️</span>
+            <div>
+              <strong>Make smarter architecture decisions</strong>
+              <p style="margin: var(--space-1) 0 0; color: var(--color-text-secondary); font-size: var(--text-sm)">You know when to use Messages API vs Managed Agents, when to add custom tools vs built-in tools, and when to disable capabilities you don't need. These are senior-level decisions.</p>
+            </div>
+          </div>
+
+          <div style="background: var(--color-accent-light); border-radius: var(--radius-lg); padding: var(--space-5); box-shadow: var(--shadow-md); display: flex; gap: var(--space-4); border: 1px solid var(--color-accent-muted)">
+            <span style="font-size: 1.5rem; flex-shrink: 0">⚡</span>
+            <div>
+              <strong>Build production-quality automation</strong>
+              <p style="margin: var(--space-1) 0 0; color: var(--color-text-secondary); font-size: var(--text-sm)">With persistent sessions, event history, the ability to steer mid-task, and cloud-isolated containers — you have the ingredients for reliable, production-grade autonomous workflows.</p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Screen 5: Final quiz -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Final Challenge</h2>
+        <p>Put it all together. These scenarios require thinking across the whole system.</p>
+
+        <div class="quiz-container" id="quiz-module5">
+
+          <div class="quiz-question-block"
+               data-correct="option-b"
+               data-explanation-right="Exactly right! The Agent is reusable — create it once. But each task run gets its own fresh Session and Environment. This is the core architecture: one agent definition, many isolated executions."
+               data-explanation-wrong="Think about what gets reused vs what gets created fresh. The Agent definition persists — but what about the execution environment and the running instance?">
+            <h3 class="quiz-question">You have a "weekly report generator" agent and you want to run it for 50 different clients. What's the most efficient approach?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="option-a" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Create 50 separate agents — one per client — each with a custom system prompt</span>
+              </button>
+              <button class="quiz-option" data-value="option-b" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Create one agent, then start 50 separate sessions — each gets its own isolated environment and context</span>
+              </button>
+              <button class="quiz-option" data-value="option-c" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Run one session with all 50 clients in the same context to be efficient</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-question-block"
+               data-correct="option-c"
+               data-explanation-right="Spot on! The event history is persisted server-side. You don't need to be connected to capture everything — you can fetch the full history after reconnecting. This makes Managed Agents resilient to connection issues."
+               data-explanation-wrong="Think about where the events are stored. They live on Anthropic's servers, not just in your local memory. What does that mean if you disconnect?">
+            <h3 class="quiz-question">Your SSE stream disconnects in the middle of a long agent task. When you reconnect, what happens to the events you missed?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="option-a" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>They're lost — you need to restart the session</span>
+              </button>
+              <button class="quiz-option" data-value="option-b" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>The agent paused when you disconnected and resumes when you reconnect</span>
+              </button>
+              <button class="quiz-option" data-value="option-c" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Events are persisted server-side — you can fetch the full event history to see everything that happened while you were disconnected</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-question-block"
+               data-correct="option-a"
+               data-explanation-right="Correct! You can send a new user.message event to the running session at any time. Claude will receive it and incorporate your new instructions into its next reasoning step — no restart needed."
+               data-explanation-wrong="You don't have to stop or restart. Think about what the event stream is for — it goes both ways. Can you send events while the session is running?">
+            <h3 class="quiz-question">Your agent is in the middle of a task when you realize the output format is wrong. You want it to switch from JSON to CSV. What do you do?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="option-a" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Send a new user.message event to the running session — Claude will incorporate your new instructions mid-task</span>
+              </button>
+              <button class="quiz-option" data-value="option-b" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Stop the session, update the agent definition, and start a new session</span>
+              </button>
+              <button class="quiz-option" data-value="option-c" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Wait for the task to finish and then post-process the JSON output yourself</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <button class="quiz-check-btn" onclick="checkQuiz('quiz-module5')">Check Answers</button>
+          <button class="quiz-reset-btn" onclick="resetQuiz('quiz-module5')">Try Again</button>
+        </div>
+
+        <div class="callout callout-success animate-in" style="margin-top: var(--space-10)">
+          <strong>You made it! 🎉</strong> You now understand the full Managed Agents architecture — from choosing between the two APIs, through the four core concepts, to writing sessions, using tools, and steering agents mid-task. You're ready to build.
+        </div>
+      </section>
+
+    </div>
+  </div>
+</section>
